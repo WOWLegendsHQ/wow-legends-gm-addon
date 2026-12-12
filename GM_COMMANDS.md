@@ -244,7 +244,9 @@ Designed by **Cazius**. Read from `wowlegends_townraids.cpp` (2026-12-12). A war
 | Command | What it does |
 |---|---|
 | `.townraid start [key]` | Raid that town **now**, without the 5-minute warning; no key = a random town. `Raid on <town> started.` - or `Raid on <town>: the event bots are logging in - it strikes in 90 s.` Refusals: `A raid or a ghost town is on - .townraid stop first.` · `A capital battle is on - .townraid capital stop first.` · `Unknown target - see .townraid list` · `The capitals have their own battle now: ...` · `The event bots are off (WowLegends.TownRaids.EventBots = 0): no town raids.` A battlefront at that town ends. Keys are lowercase, exact. Example: `.townraid start southshore` |
+| `.townraid warn <key> [seconds]` | The warning now, the raid after that many seconds (10-900; 60 if none given) → `Warning out: <town> is raided in N s.` Same refusals as `start` while something is on, and `Unknown target - see .townraid list`. Example: `.townraid warn southshore 120` |
 | `.townraid stop` | Ends the raid or calls off its warning, and brings a fallen town back → `Town raid stopped.` The next scheduled raid comes one interval later. It does **not** stop a capital battle. |
+| `.townraid win <town\|raiders>` | Ends the raid under way with that side as the winner → `Raid ended: <side> win.` In a siege, `raiders` is refused until their war banner is planted (`The banner isn't planted yet - ...`). `No raid is on.` otherwise, also during the warning. |
 | `.townraid status` | `Town raids: ON \| hours 00-00 (...) \| every ~30 min \| ...`, then the fallen town if there is one, and `No raid. Next in ~N min` / `WARNING: ...` / the raid under way (barricades, banner, leader, raiders and defenders alive, minutes left). |
 | `.townraid list` | Every town: `<key> - <name> (<side>-held, levels N-N)`. 46 lines; the two capital gates are marked and cannot be raided with `start`. |
 | `.townraid capital start <stormwind\|orgrimmar>` | Starts that battle → `Capital battle started: the talk at the gate, then the battle.` Nothing given = Stormwind. Otherwise `The capital battle could not start: <reason>` - most often `the event bots are logging in - start it again in a minute`: send it again. Also refused while a town raid or its aftermath, or a battlefront near the gate, is on. |
@@ -262,7 +264,7 @@ Designed by **Cazius**. Read from `wowlegends_townraids.cpp` (2026-12-12). A war
 | Northrend | Horde | `newagamand`=New Agamand (67-73) · `vengeance`=Vengeance Landing (67-73) · `warsong`=Warsong Hold (67-73) · `agmarshammer`=Agmar's Hammer (69-75) · `taunkale`=Taunka'le Village (70-76) · `conquesthold`=Conquest Hold (72-78) |
 | Northrend | Alliance | `valgarde`=Valgarde (67-73) · `valiancekeep`=Valiance Keep (67-73) · `wintergarde`=Wintergarde Keep (71-77) · `amberpine`=Amberpine Lodge (72-78) · `frosthold`=Frosthold (77-80) |
 
-*Addon: **Living World > Town raids**.*
+*Addon: **Living World > Town raids** (everything here except `warn` and `win`, which are in Search).*
 
 
 ---
