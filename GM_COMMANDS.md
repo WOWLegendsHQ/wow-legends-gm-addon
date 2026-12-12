@@ -58,7 +58,7 @@ Open-world PvP everywhere: enemy-faction players **and** the AI bots become atta
 | `.worldpvp status` | — | Report: mode (off/always/timed), whether active, and time remaining / time to next window. |
 
 ### 1.2 `.wlevent` — World Events / Faction Battlefront control **[GM]** *(v1.1, RA/console too)*
-A contested capture point in a curated zone; both factions fight over a war banner (tug-of-war), hold it to win. Auto-spawns on a timer when `WorldEvents.Enabled=1`, or start manually here.
+A contested capture point in a curated zone; both factions fight over a war banner (tug-of-war), hold it to win. Auto-spawns on a timer when `WorldEvents.Enabled=1` (the default since v1.9.0), or start manually here.
 
 | Command | Args | What it does |
 |---|---|---|
@@ -156,11 +156,11 @@ Legend Roads is the world-wide road/path graph the bots walk (`BotPathways.*` co
 | `.wlpaths status` | Administrator (3), console OK | Prints `Pathways ON/OFF (all bots: yes/no), comfort N deg, climb xN, water xN`, build-job progress if running, and every loaded graph (`map 1: 205302 nodes, 615645 edges`). |
 | `.aichat stats` | GameMaster (2), console OK | Pre-existing (v1.2.0) AI-chat telemetry. Since v1.4.0 the Today/Since-start lines also append `orders N / parse-miss N` when talk-and-command is on. |
 
-### 1.10 `.camp` — Warband Camps **[P]/[GM]/[ADMIN]** *(v1.5.0, ships OFF, in-game only except `diag`)*
+### 1.10 `.camp` — Warband Camps **[P]/[GM]/[ADMIN]** *(v1.5.0, on by default since v1.9.0, in-game only except `diag`)*
 
 A permanent personal camp on any patch of open world. The camp belongs to the **ACCOUNT** — every character on it shares one camp — and it is **phased**: only players within 40 yd of the centre see it (`ViewDistance`, §6), no invite needed, friends just walk in. Props are placed **in front of the player** from a fixed 69-piece catalogue (§5.6); the owner's other characters log in as bots and gather round the fire. **(v1.6.0)** the same `.camp place` also brings in up to **6 staff NPCs** (banker, merchant, barkeep, two guards — §5.6), counted separately from the prop cap.
 
-**WL master gate:** `WowLegends.WarbandCamp.Enabled = 0` — **ships OFF** (a world-changing feature, so the owner opts in; ON on the PTR). While off, every subcommand answers `Warband Camps are not enabled on this realm.` **Probe with bare `.camp` and hide/grey the UI on that reply** — there is no other way to read the gate in-game.
+**WL master gate:** `WowLegends.WarbandCamp.Enabled` — **on by default since v1.9.0**; off before, and an owner can still switch it off. While off, every subcommand answers `Warband Camps are not enabled on this realm.` **Probe with bare `.camp` and hide/grey the UI on that reply** — there is no other way to read the gate in-game.
 
 | Command | Tier | What it does |
 |---|---|---|
@@ -221,9 +221,9 @@ Read from the command tables in `wowlegends_bounty.cpp`, `_nemesis`, `_botlife`,
 | `.nemesis test <player>` | Send the hunt now → `Nemesis hunt on <name>: SENT` or the reason. Only where the player can be attacked. |
 | `.nemesis clear <player>` | `Nemesis of <name> cleared.` Online only (`<name> is not online.`). |
 
-**`.botlife` — Bot life** (idea: **DeewaTT**). Gate: `WowLegends.BotLife.Enabled` (0). `status` · `on` · `off` (until restart) · `hour <0-23\|auto>` (pretend it is that hour; `auto` follows the clock again) · `census` (`Bot census: N bots \| in town/inns ... \| out in the world ...`).
+**`.botlife` — Bot life** (idea: **DeewaTT**). Gate: `WowLegends.BotLife.Enabled` (**1 since v1.9.0**; 0 before). `status` · `on` · `off` (until restart) · `hour <0-23\|auto>` (pretend it is that hour; `auto` follows the clock again) · `census` (`Bot census: N bots \| in town/inns ... \| out in the world ...`).
 
-**`.innkeeper` — Innkeepers who know you** (idea: **Kneuma**). Gate: `WowLegends.Innkeepers.Enabled` (0).
+**`.innkeeper` — Innkeepers who know you** (idea: **Kneuma**). Gate: `WowLegends.Innkeepers.Enabled` (**1 since v1.9.0**; 0 before).
 
 | Command | What it does |
 |---|---|
@@ -243,7 +243,7 @@ Designed by **Cazius**. Read from `wowlegends_townraids.cpp` (2026-12-12). A war
 
 | Command | What it does |
 |---|---|
-| `.townraid start [key]` | Raid that town **now**, without the 5-minute warning; no key = a random town. `Raid on <town> started.` - or `Raid on <town>: the event bots are logging in - it strikes in 90 s.` Refusals: `A raid or a ghost town is on - .townraid stop first.` (also said while a capital battle is on: stop that with `.townraid capital stop`) · `Unknown target - see .townraid list` · `The capitals have their own battle now: ...` · `The event bots are off (WowLegends.TownRaids.EventBots = 0): no town raids.` A battlefront at that town ends. Keys are lowercase, exact. Example: `.townraid start southshore` |
+| `.townraid start [key]` | Raid that town **now**, without the 5-minute warning; no key = a random town. `Raid on <town> started.` - or `Raid on <town>: the event bots are logging in - it strikes in 90 s.` Refusals: `A raid or a ghost town is on - .townraid stop first.` · `A capital battle is on - .townraid capital stop first.` · `Unknown target - see .townraid list` · `The capitals have their own battle now: ...` · `The event bots are off (WowLegends.TownRaids.EventBots = 0): no town raids.` A battlefront at that town ends. Keys are lowercase, exact. Example: `.townraid start southshore` |
 | `.townraid stop` | Ends the raid or calls off its warning, and brings a fallen town back → `Town raid stopped.` The next scheduled raid comes one interval later. It does **not** stop a capital battle. |
 | `.townraid status` | `Town raids: ON \| hours 00-00 (...) \| every ~30 min \| ...`, then the fallen town if there is one, and `No raid. Next in ~N min` / `WARNING: ...` / the raid under way (barricades, banner, leader, raiders and defenders alive, minutes left). |
 | `.townraid list` | Every town: `<key> - <name> (<side>-held, levels N-N)`. 46 lines; the two capital gates are marked and cannot be raided with `start`. |
@@ -416,7 +416,7 @@ Whisper the tank or /party; only live while the bot is INSIDE a dungeon. Full be
 `help` (bot whispers its full list) · `reset` / `reset botAI` · `chat` · `emote` · `calc <item>` · `wipe` / `ready` · `trainer` · `cheat <flags>` / `debug <sub>` / `log <level>` *(GM/debug)*
 
 ### Talk & Command — plain English, no `$` *(v1.4.0)*
-Gate: `WowLegends.AiCommand.Enabled = 1` (**ships default 0**; ON on the PTR). The exact phrases below are deterministic — they work with NO AI backend configured; free-form sentences go through the LLM (order-vs-chat) only when a backend is set up. `$` commands always work regardless.
+Gate: `WowLegends.AiCommand.Enabled = 1` (**the default since v1.9.0**; 0 before). The exact phrases below are deterministic — they work with NO AI backend configured; free-form sentences go through the LLM (order-vs-chat) only when a backend is set up. `$` commands always work regardless.
 
 - **Whisper your own bot (no `$`):** `follow` / `stay` / `attack` / `flee` / `drink` / `eat` / `come here` / `go home` (pre-checks hearthstone CD) / `attack the <mob name>` (resolves against live enemies within 60 yds of YOU; sets your target). One whispered ack (`On it - right behind you.`) or an honest refusal (`Pulling is a tank's job - I'm not built for it.`).
 - **Group-addressed (party/raid/say/yell):** `everyone follow me` · `all of you attack the kobold miner` · `bots go home` · `you guys stay here`. The group answers with ONE voice. Party-wide `home` and `grind` ask to be repeated within 45 s before obeying (drastic-order confirm). Gate: `WowLegends.AiCommand.PartyOrders.Enabled` (1).
@@ -529,20 +529,20 @@ People, not props: they are stored apart from the props, counted against their o
 ## 6. Config-only features (no command — surface as info, not buttons)
 These have **no in-game command**; they're `mod_wowlegends.conf` toggles (apply on restart / `.reload config`). Listed so the addon can show their state, not trigger them:
 - **Auto-summon into dungeons** — `AutoSummonBots.Enabled` (1), `.DelayMs` (4000). Group bots auto-summon when the leader zones into a dungeon/raid.
-- **Bot faction taunts** — `BotTaunts.Enabled` (0).
+- **Bot faction taunts** — `BotTaunts.Enabled` (**1 since v1.9.0**; 0 before).
 - **Smarter PvP targeting** (healers first) — `SmartPvpTargeting.Enabled` (1).
 - **World PvP mode/schedule** — `WorldPvP.Enabled` (**1 since v1.8.0** - on 24/7; was 0), `.Mode` (`always` default / timed), `.Timed.IntervalMinutes/DurationMinutes/Announce`.
-- **World Events schedule/tuning** — `WorldEvents.Enabled` (0) + interval/radius/weights/rewards/zone-spawn knobs.
+- **World Events schedule/tuning** — `WorldEvents.Enabled` (**1 since v1.9.0**; 0 before) + interval/radius/weights/rewards/zone-spawn knobs.
 - **Paths of Legends** — sworn at the Herald NPC (§1.7): `WowLegends.Paths.Enabled` (1), `.MaxLevelToSwear` (4), `.Announce` (1), `.AllowAbandon` (1), `.Trophies.Enabled` (1), `.HeraldHonors.Enabled` (1); per-Path `.LongRoad/.IronOath/.PilgrimsWay/.SlowBurn.Enabled` (1).
-- **Talk-and-command** (plain-English orders, §4) — `WowLegends.AiCommand.Enabled` (**0 — ships OFF**; ON on the PTR), `WowLegends.AiCommand.PartyOrders.Enabled` (1), `WowLegends.BotGuide.Enabled` (1, the Guide), `WowLegends.AiChat.Sage.Enabled` (1, the Sage).
+- **Talk-and-command** (plain-English orders, §4) — `WowLegends.AiCommand.Enabled` (**1 since v1.9.0**; 0 before), `WowLegends.AiCommand.PartyOrders.Enabled` (1), `WowLegends.BotGuide.Enabled` (1, the Guide), `WowLegends.AiChat.Sage.Enabled` (1, the Sage).
 - **Legend Roads** (bot road-walking, §1.9) — `BotPathways.Enabled` (1), `.AllBots` (1), `.MaxSlopeDegrees` (20, range 5–45, baked into built data), `.ClimbWeight` (10, 0–100, baked), `.WaterCostFactor` (5, 1–50, live).
 - **Bot behaviour polish (v1.4.0, zero commands)** — `TriageHealer.Enabled` (1, healers prioritize real players), `VoiceCards.Enabled` (1, per-bot personalities), `SpeechGovernor.Enabled` (1, anti chat-spam), `AiChat.NoTrailingQuestions` (1).
-- **Warband Camps** (§1.10, v1.5.0) — `WowLegends.WarbandCamp.Enabled` (**0 — ships OFF**; 1 on the PTR), `.MaxProps` (200; **0 = unlimited**, read the live value off the `.camp` status line), `.ViewDistance` (40 yards before a camp phases in; 0 = no gate, clamped 20–250), `.AltsSameFactionOnly` (1), `.AutoAlts` (1 — a camp owner's other characters wake as bots and gather at the fire on login, no command needed).
+- **Warband Camps** (§1.10, v1.5.0) — `WowLegends.WarbandCamp.Enabled` (**1 since v1.9.0**; 0 before), `.MaxProps` (200; **0 = unlimited**, read the live value off the `.camp` status line), `.ViewDistance` (40 yards before a camp phases in; 0 = no gate, clamped 20–250), `.AltsSameFactionOnly` (1), `.AutoAlts` (1 — a camp owner's other characters wake as bots and gather at the fire on login, no command needed).
 - **Dungeon Clear** — `mod_dungeon_clear.conf` (NEW FILE): `DungeonClear.Enable` (1, WL master switch) + ~30 upstream keys (pull tuning, rest targets, loot floor, `SpectateEnable`, `SpectateSpeed`…). Inspect live values with `.dc config` (§1.8).
-- **Living World switches (v1.8.0, §1.12)** — `WowLegends.Bounty.Enabled` (**1**; ~60 `Bounty.*` keys, full list in `mod_wowlegends.conf.dist`), `WowLegends.Nemesis.Enabled` (**1**; `.CooldownMinutes` 45, `.DefeatsToRetire` 5, `.LevelRange` 5, `.MaxRank` 3, `.MinGrudge` -40), `WowLegends.DuelCrowd.Enabled` (**1**; `.AllDuels` 1, `.Radius` 10, `.Pillars` 2, `.Props` 1, `.Walls` 1, `.Spectators` 0 = auto), `WowLegends.Innkeepers.Enabled` (0), `WowLegends.BotLife.Enabled` (0).
+- **Living World switches (v1.8.0, §1.12)** — `WowLegends.Bounty.Enabled` (**1**; ~60 `Bounty.*` keys, full list in `mod_wowlegends.conf.dist`), `WowLegends.Nemesis.Enabled` (**1**; `.CooldownMinutes` 45, `.DefeatsToRetire` 5, `.LevelRange` 5, `.MaxRank` 3, `.MinGrudge` -40), `WowLegends.DuelCrowd.Enabled` (**1**; `.AllDuels` 1, `.Radius` 10, `.Pillars` 2, `.Props` 1, `.Walls` 1, `.Spectators` 0 = auto), `WowLegends.Innkeepers.Enabled` (**1 since v1.9.0**; 0 before), `WowLegends.BotLife.Enabled` (**1 since v1.9.0**; 0 before).
 - **Dungeon banter** (v1.8.0, idea: **Nuclear Pasta**) — party bots speak at the moments that matter in a dungeon; players say `banter off` / `banter on` in party chat. `WowLegends.DungeonBanter.Enabled` (1), `.Chance` (60), `.MinGapSec` (45), `.AiBossLines` (1).
-- **Bot memory and AI (v1.8.0)** — `WowLegends.Deeds.Enabled` (1; bots and the Companion know what you just did), `WowLegends.LivingChatter.PlayerReservePct` (30), `WowLegends.AiChat.ReplyDelay` (`"0-0"` = off, e.g. `"1.5-4.0"` seconds; idea: **Kazumi**).
-- **The Adventurer's Guide** (v1.8.0, idea: **Nuclear Pasta**) — `WowLegends.Helper.Enabled` (0), `.AiAsk` (1), `.AskCooldown` (15).
+- **Bot memory and AI (v1.8.0)** — `WowLegends.Deeds.Enabled` (1; bots and the Companion know what you just did), `WowLegends.LivingChatter.Enabled` (**1 since v1.9.0**; 0 before), `.PlayerReservePct` (30), `WowLegends.AiChat.ReplyDelay` (`"0-0"` = off, e.g. `"1.5-4.0"` seconds; idea: **Kazumi**).
+- **The Adventurer's Guide** (v1.8.0, idea: **Nuclear Pasta**) — `WowLegends.Helper.Enabled` (**1 since v1.9.0**; 0 before), `.AiAsk` (1), `.AskCooldown` (15).
 - **Bots, v1.8.0** — `WowLegends.RandomBots.KeepSet` (0; 1 = the same random bots after a restart, idea: **skelozard**), `WowLegends.LfgAuto.GearMatch` (1; `$lfg` bots geared close to your item level, idea: **Nuclear Pasta**), `.GearMargin` (10); `playerbots.conf` `AiPlayerbot.MinRandomBots` / `MaxRandomBots` now **200**.
 - **Warband Camps, v1.8.0** — `WowLegends.WarbandCamp.ClaimCooldownHours` (6, 0 = no wait), `.RestedRate` (**0 = off**; how many times an inn's rested rate builds by a camp's fire, idea: **Cardano**).
 - **Town raids (v1.9.0, §1.13)** — `WowLegends.TownRaids.Enabled` (**1**), `.IntervalMinutes` (30), `.StartHour` / `.EndHour` (0 / 0 = all day; e.g. 17 / 24 = evenings only), `.WarningSeconds` (300), `.Announce` (1), `.HonorReward` (100), `.Siege` (1), `.SiegeDurationMinutes` (20), `.SiegeBannerMinutes` (5), `.SiegeGhostTown` (1) and `.SiegeGhostTownMinutes` (30; the fallen town), `.CapitalBattle` (1), `.CapitalBattleEveryHours` (3; 0 = by hand only), `.CapitalBattleBotsPerSide` (20), `.EventBots` (1), `.EventBotsPerFaction` (120). The rest are in `mod_wowlegends.conf.dist`.
@@ -550,9 +550,10 @@ These have **no in-game command**; they're `mod_wowlegends.conf` toggles (apply 
 - **Mail between Horde and Alliance** (v1.9.0, idea: **StretchtGorilla**) — `WowLegends.CrossFactionMail` (0); needs a restart.
 - **Class spells learned automatically** (v1.9.0, idea: **StretchtGorilla**) — `WowLegends.AutoLearn.Enabled` (0), `.Pay` (1 = the trainer's price, 0 = free).
 - **Hunters and warlocks start with a pet** (v1.9.0, idea: **StretchtGorilla**) — `WowLegends.StartingPet.Enabled` (0).
-- **Natural LFG** (v1.6.0) — bots answer a spoken looking-for-group call: `WowLegends.LfgNatural.Enabled` (**0 — ships OFF**), `.Mode` (`offer` (default) or `auto`), `.MaxResponders` (4), `.Cooldown` (30 s), `.Range` (100 yd).
+- **Still off by default in v1.9.0** — `WowLegends.AccountProfessions.Enabled`, `.NoHearthstoneCooldown.Enabled`, `.InstantSwing.Enabled`, `.CrossFactionBots.Enabled`, `.BotMoveWatch.Enabled`, `.LiveMap.Enabled`, `.AutoLearn.Enabled`, `.StartingPet.Enabled`, `.CrossFactionMail` (all 0).
+- **Natural LFG** (v1.6.0) — bots answer a spoken looking-for-group call: `WowLegends.LfgNatural.Enabled` (**1 since v1.9.0**; 0 before), `.Mode` (`offer` (default) or `auto`), `.MaxResponders` (4), `.Cooldown` (30 s), `.Range` (100 yd).
 - **Dungeon Clear spoken orders** (v1.6.0, §4) — `WowLegends.AiCommand.DungeonClear.Enabled` (1), on top of `AiCommand.Enabled`.
-- **Frostmind** (v1.6.0) — an archivist NPC; **ships off**: `WowLegends.Frostmind.Enabled` (**0**), `.AiAsk` (1).
+- **Frostmind** (v1.6.0) — an archivist NPC: `WowLegends.Frostmind.Enabled`, `.AiAsk` (1).
 - **Alt repair** — `playerbots.conf`: `AiPlayerbot.AltMaintenanceRepair` (1) — your alt bots repair during maintenance (random bots always do).
 
 
@@ -567,6 +568,6 @@ These have **no in-game command**; they're `mod_wowlegends.conf` toggles (apply 
 - Send **bot orders** as `$<command>` to **whisper** (one bot) or **PARTY/RAID chat** (all your bots). Never send a bot order without the `$` — it'd post as normal chat / AI-chat.
 - A GM sees/uses everything; gate **[GM]** buttons behind the player's GM status (the server still enforces it).
 - **Dungeon Clear announcements are invisible without a listener** (§1.8): register for `CHAT_MSG_ADDON` prefix `DC` and print `CHAT\t<text>` payloads to the chat frame (errors already arrive as normal whispers). Richer payloads (`STATUS\t…`, `BOSS\t…`) exist on the same prefix for a future status panel.
-- **Warband Camps ship OFF** (§1.10): probe once per session with bare `.camp` and read the CHAT_MSG_SYSTEM reply — `Warband Camps are not enabled on this realm.` means hide/grey the controls. The same status line carries the live prop cap (`N of M things` vs `N things` = unlimited), so never hardcode 200. `.camp catalogue` [GM] **destroys the caller's own props** — confirm it like any disruptive action.
+- **Warband Camps can be off** (§1.10; the default before v1.9.0): probe once per session with bare `.camp` and read the CHAT_MSG_SYSTEM reply — `Warband Camps are not enabled on this realm.` means hide/grey the controls. The same status line carries the live prop cap (`N of M things` vs `N things` = unlimited), so never hardcode 200. `.camp catalogue` [GM] **destroys the caller's own props** — confirm it like any disruptive action.
 - Good panels: **Party builder** (addclass per class + "Summon all" → party `$summon`), **Role setter** (`$talents spec <name>` per bot, auto-pick by class via §3 mapping), **Combat bar** (`$attack`/`$tank attack`/`$pull`/`$max dps`/`$flee`/`$focus heal`), **GM Events** (`.worldpvp start/stop/status`, `.wlevent start <zone>/stop/status` with the §5.5 zone dropdown), **Companion** (`.companion create/summon/dismiss/forget`).
 - Core/standard AzerothCore GM commands (`.tele`, `.go`, `.modify`, `.npc`, `.lookup`, `.ban`, `.account`, `.server`, …) are unchanged from AzerothCore — pull those from the AC wiki; this doc covers only WL-custom + playerbot + the `$` bot orders.
