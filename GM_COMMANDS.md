@@ -196,7 +196,7 @@ Gate: `WowLegends.DkSkip.Mode` — `0` off · `1` **optional (default)**: a DK i
 
 ### 1.12 Living World — `.bounty` `.nemesis` `.botlife` `.innkeeper` `.crowd` **[P]/[GM]** *(v1.8.0)*
 
-Read from the command tables in `wowlegends_bounty.cpp`, `_nemesis`, `_botlife`, `_innkeepers` and `_makgora_crowd`. All GM subcommands are `Console::Yes` (RA works) except `.bounty` bare, `.crowd test` and `.crowd clear`. Name arguments are **character names**, not a selection. **Not here on purpose:** `.townraid` (moved to v1.9.0, stripped from the v1.8.0 build) and the Terminator (a hitman contract at W99; v1.9.0, stripped from the release branch).
+Read from the command tables in `wowlegends_bounty.cpp`, `_nemesis`, `_botlife`, `_innkeepers` and `_makgora_crowd`. All GM subcommands are `Console::Yes` (RA works) except `.bounty` bare, `.crowd test` and `.crowd clear`. Name arguments are **character names**, not a selection. **Not here on purpose:** `.townraid` (moved to v1.9.0, stripped from the v1.8.0 build).
 
 **`.bounty` — Most Wanted** (created and designed by **Cazius**). Gate: `WowLegends.Bounty.Enabled` (**1 - on by default since v1.8.0**).
 
