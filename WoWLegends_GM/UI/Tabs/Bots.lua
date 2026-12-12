@@ -119,7 +119,7 @@ local function talkBuilder(parent)
     child:SetWidth(744)
     local blocks = {
         { nil,
-          WLGM.colors.muted .. "Talk to your bots in plain English - no commands. Server gate: WowLegends.AiCommand.Enabled = 1 (ships OFF by default; ON on the PTR). The exact phrases below are deterministic and work with NO AI backend configured; free-form sentences need an AI backend. $-prefixed orders always work regardless." .. WLGM.colors.reset },
+          WLGM.colors.muted .. "Talk to your bots in plain English - no commands. Server gate: WowLegends.AiCommand.Enabled = 1 (off by default in v1.8.0 and older). The exact phrases below are deterministic and work with NO AI backend configured; free-form sentences need an AI backend. $-prefixed orders always work regardless." .. WLGM.colors.reset },
         { "Whisper one bot (no $)",
           "follow - stay - attack - flee - drink - eat - come here - go home - attack the <mob name>\n'go home' pre-checks the hearthstone cooldown ('My hearthstone is still cooling down.'). 'attack the <mob>' finds the mob within 60 yds of YOU and sets your target. The bot answers with one ack ('On it - right behind you.') or an honest refusal ('Pulling is a tank's job - I'm not built for it.')." },
         { "Talk to the whole group (party/raid/say/yell)",

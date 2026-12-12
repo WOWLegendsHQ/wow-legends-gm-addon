@@ -1,9 +1,9 @@
 -- WoWLegends_GM/UI/Tabs/World.lua
 -- Living World (repack v1.8.0): Most Wanted bounties, Nemesis bots, Bot life,
--- Innkeepers who know you and the duel crowd. Every row was read from the
+-- Innkeepers who know you and the duel crowd; Town raids (repack v1.9.0). Every row was read from the
 -- command tables and handlers in mod-wowlegends (wowlegends_bounty.cpp,
--- _nemesis, _botlife, _innkeepers, _makgora_crowd); see GM_COMMANDS.md 1.12.
--- Town raids and the Terminator are v1.9.0 and deliberately absent.
+-- _nemesis, _botlife, _innkeepers, _makgora_crowd, _townraids); see
+-- GM_COMMANDS.md 1.12 and 1.13.
 
 local addonName, WLGM = ...
 
@@ -146,15 +146,99 @@ local Crowd = {
       tooltip="Remove a test crowd. In game only." },
 }
 
+-- --- Town raids (v1.9.0) --------------------------------------------------------
+-- Keys, sides and levels from the TARGETS table in wowlegends_townraids.cpp;
+-- .townraid list prints the server's own list. (H) / (A) = who holds the town.
+local TOWNS = {
+    Azeroth = {
+        { text = "Sentinel Hill (A, 12-18)", value = "sentinelhill" },
+        { text = "Thelsamar (A, 13-19)", value = "thelsamar" },
+        { text = "Auberdine (A, 14-20)", value = "auberdine" },
+        { text = "Sepulcher (H, 14-20)", value = "sepulcher" },
+        { text = "Crossroads (H, 18-25)", value = "crossroads" },
+        { text = "Lakeshire (A, 19-25)", value = "lakeshire" },
+        { text = "Camp Taurajo (H, 20-26)", value = "camptaurajo" },
+        { text = "Sunrock Retreat (H, 23-29)", value = "sunrock" },
+        { text = "Astranaar (A, 24-30)", value = "astranaar" },
+        { text = "Darkshire (A, 25-31)", value = "darkshire" },
+        { text = "Splintertree Post (H, 26-32)", value = "splintertree" },
+        { text = "Menethil Harbor (A, 27-33)", value = "menethil" },
+        { text = "Tarren Mill (H, 29-35)", value = "tarrenmill" },
+        { text = "Refuge Pointe (A, 33-39)", value = "refugepointe" },
+        { text = "Southshore (A, 34-40)", value = "southshore" },
+        { text = "Hammerfall (H, 36-42)", value = "hammerfall" },
+        { text = "Theramore (A, 36-42)", value = "theramore" },
+        { text = "Grom'gol Base Camp (H, 37-43)", value = "gromgol" },
+        { text = "Stonard (H, 38-44)", value = "stonard" },
+        { text = "Kargath (H, 39-45)", value = "kargath" },
+        { text = "Feathermoon Stronghold (A, 44-50)", value = "feathermoon" },
+    },
+    Outland = {
+        { text = "Honor Hold (A, 57-63)", value = "honorhold" },
+        { text = "Thrallmar (H, 57-63)", value = "thrallmar" },
+        { text = "Allerian Stronghold (A, 59-65)", value = "allerian" },
+        { text = "Stonebreaker Hold (H, 59-65)", value = "stonebreaker" },
+        { text = "Telredor (A, 59-65)", value = "telredor" },
+        { text = "Zabra'jin (H, 59-65)", value = "zabrajin" },
+        { text = "Garadar (H, 62-68)", value = "garadar" },
+        { text = "Sylvanaar (A, 62-68)", value = "sylvanaar" },
+        { text = "Telaar (A, 62-68)", value = "telaar" },
+        { text = "Thunderlord Stronghold (H, 62-68)", value = "thunderlord" },
+        { text = "Shadowmoon Village (H, 64-70)", value = "shadowmoon" },
+        { text = "Wildhammer Stronghold (A, 64-70)", value = "wildhammer" },
+    },
+    Northrend = {
+        { text = "New Agamand (H, 67-73)", value = "newagamand" },
+        { text = "Valgarde (A, 67-73)", value = "valgarde" },
+        { text = "Valiance Keep (A, 67-73)", value = "valiancekeep" },
+        { text = "Vengeance Landing (H, 67-73)", value = "vengeance" },
+        { text = "Warsong Hold (H, 67-73)", value = "warsong" },
+        { text = "Agmar's Hammer (H, 69-75)", value = "agmarshammer" },
+        { text = "Taunka'le Village (H, 70-76)", value = "taunkale" },
+        { text = "Wintergarde Keep (A, 71-77)", value = "wintergarde" },
+        { text = "Amberpine Lodge (A, 72-78)", value = "amberpine" },
+        { text = "Conquest Hold (H, 72-78)", value = "conquesthold" },
+        { text = "Frosthold (A, 77-80)", value = "frosthold" },
+    },
+}
+
+local function townRow(region)
+    return { id="tr_start_" .. region:lower(), label="Raid: " .. region, format=".townraid start %s", level=2, wl=true, group="World", danger=true,
+      args={ {key="town",placeholder="town",choices=TOWNS[region],width=220} },
+      tooltip="Raid this town now, without the usual warning. (H) / (A) = the side that holds it; the other side attacks. If the event bots still have to log in, it strikes 90 seconds later.\nRefused while a raid, a fallen town or a capital battle is on. A battlefront at that town ends." }
+end
+
+local TownRaids = {
+    { id="tr_status", label="Status", format=".townraid status", level=2, wl=true, group="World",
+      tooltip="On or off, the hours and the interval, minutes to the next raid - or the raid under way: barricades, banner, leader, raiders and defenders alive, time left." },
+    townRow("Azeroth"),
+    townRow("Outland"),
+    townRow("Northrend"),
+    { id="tr_random", label="Raid: random town", format=".townraid start", level=2, wl=true, group="World", danger=true,
+      tooltip="Raid a random town now, without the usual warning." },
+    { id="tr_stop", label="Stop the raid", format=".townraid stop", level=2, wl=true, group="World", danger=true,
+      tooltip="End the raid (or call off its warning) and bring a fallen town back. The next scheduled raid comes one interval later.\nIt does not stop a capital battle - that has its own button." },
+    { id="tr_list", label="List towns in chat", format=".townraid list", level=2, wl=true, group="World",
+      tooltip="Print every town with its key, the side that holds it and its levels. It is a long list." },
+    { id="tr_cap_status", label="Capital: status", format=".townraid capital status", level=2, wl=true, group="World",
+      tooltip="When the next capital battle comes and where - or the one under way: phase, both leaders' health, bots and real players on each side, time left." },
+    { id="tr_cap_start", label="Capital: start", format=".townraid capital start %s", level=2, wl=true, group="World", danger=true,
+      args={ {key="city",placeholder="city",choices={ {text="Stormwind",value="stormwind"}, {text="Orgrimmar",value="orgrimmar"} },width=110} },
+      tooltip="Start the battle for this city: the leaders talk at the gate, then both armies fight.\nIf the server answers that the event bots are logging in, press it again in a minute. Refused while a town raid or its aftermath is on." },
+    { id="tr_cap_stop", label="Capital: stop", format=".townraid capital stop", level=2, wl=true, group="World", danger=true,
+      tooltip="End the capital battle (or call off its warning), send everyone home and bring the city back." },
+}
+
 WLGM.RegisterTab({
     id = "world", label = "Living World", wl = true,
     builder = function(parent)
         WLGM.BuildSubTabs(parent, {
             { label = "Most Wanted", builder = section("Bounties (repack v1.8.0, created and designed by Cazius). Kill the other faction and your price climbs; masked bounty hunters come to collect, a smoke bomb throws them off, hitmen can be bought. On by default: WowLegends.Bounty.Enabled.", Bounty) },
             { label = "Nemesis",     builder = section("Nemesis bots (v1.8.0): a bot you killed holds a grudge and now comes looking for you out in the world. Beat it five times and it gives up. On by default: WowLegends.Nemesis.Enabled.", Nemesis) },
-            { label = "Bot life",    builder = section("Bot life (v1.8.0, idea: DeewaTT): bots follow the realm clock - town in the morning, questing by day, inns in the evening, rest at night. Off by default: WowLegends.BotLife.Enabled.", BotLife) },
-            { label = "Innkeepers",  builder = section("Innkeepers who know you (v1.8.0): the keepers of Stormwind, Orgrimmar and Dalaran greet players by name, know their latest deeds and can be talked to. Off by default: WowLegends.Innkeepers.Enabled.", Innkeepers) },
+            { label = "Bot life",    builder = section("Bot life (v1.8.0, idea: DeewaTT): bots follow the realm clock - town in the morning, questing by day, inns in the evening, rest at night. Switch: WowLegends.BotLife.Enabled (off by default in v1.8.0).", BotLife) },
+            { label = "Innkeepers",  builder = section("Innkeepers who know you (v1.8.0): the keepers of Stormwind, Orgrimmar and Dalaran greet players by name, know their latest deeds and can be talked to. Switch: WowLegends.Innkeepers.Enabled (off by default in v1.8.0).", Innkeepers) },
             { label = "Duel crowd",  builder = section("Duels get a crowd (v1.8.0, idea: Cazius): the duelists' city guards form a cheering ring. On by default, for every duel. Changes here last until a restart; WowLegends.DuelCrowd.* in the conf are the defaults.", Crowd) },
+            { label = "Town raids",  builder = section("Town raids (repack v1.9.0, designed by Cazius): bots of one faction attack a town of the other, 44 towns from level 12 to 80, plus capital battles at Stormwind and Orgrimmar. On by default: WowLegends.TownRaids.Enabled.", TownRaids) },
         }, "world")
     end,
 })

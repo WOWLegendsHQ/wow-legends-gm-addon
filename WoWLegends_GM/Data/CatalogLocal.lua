@@ -61,6 +61,15 @@ local OVERRIDES = {
     { n = ".innkeeper deeds", l = 2, g = "innkeepers", u = ".innkeeper deeds <player>", d = "The deeds the server remembers for a player (last 20). Online only.", w = 1 },
     { n = ".innkeeper deed", l = 2, g = "innkeepers", u = ".innkeeper deed <player> <raid|dungeon|worldboss|loot|level|pvp|death|quest> <what> [| where]", d = "Record a deed by hand, for testing. Online only.", w = 1 },
     { n = ".innkeeper test", l = 2, g = "innkeepers", u = ".innkeeper test <sw|org|dal-a|dal-h> <player> [say text]", d = "The keeper on duty greets the player, or answers the line. AI-written and queued: needs AI chat.", w = 1 },
+    -- v1.9.0 town raids (wowlegends_townraids.cpp, read 2026-12-12). Same rule:
+    -- they append until the site's list has them under these names.
+    { n = ".townraid start", l = 2, g = "town raids", u = ".townraid start [town key]", d = "Raid a town now, without the usual warning; no key = a random town. Keys: .townraid list, or the dropdowns in Living World > Town raids.", w = 1 },
+    { n = ".townraid stop", l = 2, g = "town raids", u = ".townraid stop", d = "End the raid or call off its warning, and bring a fallen town back. Does not stop a capital battle.", w = 1 },
+    { n = ".townraid status", l = 2, g = "town raids", u = ".townraid status", d = "Settings and minutes to the next raid, or the state of the raid under way.", w = 1 },
+    { n = ".townraid list", l = 2, g = "town raids", u = ".townraid list", d = "Every town with its key, the side that holds it and its levels.", w = 1 },
+    { n = ".townraid capital start", l = 2, g = "town raids", u = ".townraid capital start <stormwind|orgrimmar>", d = "Start the battle for a capital. If the event bots are still logging in, the server asks you to start it again in a minute.", w = 1 },
+    { n = ".townraid capital stop", l = 2, g = "town raids", u = ".townraid capital stop", d = "End the capital battle or call off its warning; everyone goes home and the city comes back.", w = 1 },
+    { n = ".townraid capital status", l = 2, g = "town raids", u = ".townraid capital status", d = "When and where the next capital battle comes, or the state of the one under way.", w = 1 },
 }
 
 local function apply()

@@ -29,7 +29,7 @@ An in-game GM toolkit for **[WoW Legends](https://wow-legends.eu/)** (WotLK 3.3.
 - **Dungeon Clear** — one-click control of the autonomous tank-bot dungeon runner (`.dc`): start/stop, pause, skip, pull modes, per-boss routing, spectator camera — and the addon prints the tank's hidden-channel progress announcements right into your chat.
 - **PlayerBot command center** — build a party (`.playerbots`), then drive your bots with one-click `$` orders (movement, combat, travel) via a **Party / Whisper** scope switch. Set a bot's spec/role from a **per-bot dropdown** that sends the exact premade name and auto-runs `autogear` (no more "Spec protection not found") — plus a plain-English **Talk & Command** reference (the Guide, the Sage).
 - **The whole AzerothCore command set** — General, Player, Items, NPC, Object, Teleport, Quest, Server, and Moderation, organized into clean, typed rows with dropdowns for fixed choices (race, class, on/off, …).
-- **Searchable reference** — filter all **971** commands by text, access tier, and WL-only; a destination browser over all **1,989** `.teleport` locations.
+- **Searchable reference** — filter all **978** commands by text, access tier, and WL-only; a destination browser over all **1,989** `.teleport` locations.
 - **Quality of life** — current-target readout, danger-command confirmations, favorites, command history, draggable panel + launcher, and remembered input values.
 
 ---
@@ -67,7 +67,7 @@ The **Bots** tab has a scope selector — *All my bots (party)* or *Targeted bot
 | Tab | What's inside |
 |---|---|
 | **★ Legends** | Companion · Hardcore + Mak'gora · Paths · XP rate · Gear · World PvP · Battlefronts |
-| **★ Living World** | Most Wanted bounties (`.bounty`) · Nemesis bots · Bot life · Innkeepers who know you · the duel crowd (`.crowd`) — repack v1.8.0 |
+| **★ Living World** | Most Wanted bounties (`.bounty`) · Nemesis bots · Bot life · Innkeepers who know you · the duel crowd (`.crowd`) — repack v1.8.0 · Town raids and capital battles (`.townraid`) — repack v1.9.0 |
 | **General** | GM toggles, cheats, morph/mount, self modify (scale/speed), utilities |
 | **Player** | Modify, spells, learn, reset, character ops, stats, instances/groups, guild |
 | **Items** | Add items, send mail/money, bags, lookup |
@@ -79,7 +79,7 @@ The **Bots** tab has a scope selector — *All my bots (party)* or *Targeted bot
 | **Moderation** | Bans, mute, accounts, tickets, deserter |
 | **Bots** | PlayerBot party builder, `$` orders, per-bot **spec dropdown** (auto-autogear), travel & guide, Talk & Command reference, regear, console tools |
 | **Dungeon Clear** | Drive the autonomous tank-bot dungeon runner: start/stop/pause/skip, pull modes, go-to-boss, status/bosses, spectate — with the tank's hidden-channel announcements printed to chat |
-| **Search** | Filter all 971 commands by text, tier, and WL-only |
+| **Search** | Filter all 978 commands by text, tier, and WL-only |
 | **Favorites** / **History** | Pinned commands, and the last commands you sent (click to re-run) |
 
 Sections automatically use one or two columns based on their content, and scroll when long.

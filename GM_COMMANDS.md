@@ -196,7 +196,7 @@ Gate: `WowLegends.DkSkip.Mode` — `0` off · `1` **optional (default)**: a DK i
 
 ### 1.12 Living World — `.bounty` `.nemesis` `.botlife` `.innkeeper` `.crowd` **[P]/[GM]** *(v1.8.0)*
 
-Read from the command tables in `wowlegends_bounty.cpp`, `_nemesis`, `_botlife`, `_innkeepers` and `_makgora_crowd`. All GM subcommands are `Console::Yes` (RA works) except `.bounty` bare, `.crowd test` and `.crowd clear`. Name arguments are **character names**, not a selection. **Not here on purpose:** `.townraid` (moved to v1.9.0, stripped from the v1.8.0 build) and the Terminator (a hitman contract at W99; v1.9.0, stripped from the release branch).
+Read from the command tables in `wowlegends_bounty.cpp`, `_nemesis`, `_botlife`, `_innkeepers` and `_makgora_crowd`. All GM subcommands are `Console::Yes` (RA works) except `.bounty` bare, `.crowd test` and `.crowd clear`. Name arguments are **character names**, not a selection. Town raids: §1.13.
 
 **`.bounty` — Most Wanted** (created and designed by **Cazius**). Gate: `WowLegends.Bounty.Enabled` (**1 - on by default since v1.8.0**).
 
@@ -236,6 +236,33 @@ Read from the command tables in `wowlegends_bounty.cpp`, `_nemesis`, `_botlife`,
 **`.crowd` — Duels get a crowd** (idea: **Cazius**). Defaults in `WowLegends.DuelCrowd.*` - **on, for every duel** (`Enabled = 1`, `AllDuels = 1`) since v1.8.0; every change made here lasts until a restart. Bare `.crowd` = status · `on`/`off` · `count <4-160\|auto>` · `radius <4-30>` · `duels makgora\|all` · `props on\|off` (torches, banners, braziers) · `walls on\|off` (a duelist at the edge is shoved back in) · `pillars <0-4>` (half-size arena pillars that block line of sight) · `test [seconds]` (ring around the GM; in-game only) · `clear` (in-game only).
 
 *Addon: the **Living World** tab, one sub-tab per family.*
+
+### 1.13 Town raids — `.townraid` **[GM]** *(v1.9.0, RA/console too)*
+
+Designed by **Cazius**. Read from `wowlegends_townraids.cpp` (2026-12-12). A war party of one faction's bots attacks a town of the other, the factions taking turns, all day about every 30 minutes; every 3 hours a battle for a capital. Gate: `WowLegends.TownRaids.Enabled` (**1 - on by default**); capital battles `WowLegends.TownRaids.CapitalBattle` (**1**). Both need the event bots (`WowLegends.TownRaids.EventBots`, 1). The commands work with `Enabled = 0` too: that switch only stops the scheduled raids.
+
+| Command | What it does |
+|---|---|
+| `.townraid start [key]` | Raid that town **now**, without the 5-minute warning; no key = a random town. `Raid on <town> started.` - or `Raid on <town>: the event bots are logging in - it strikes in 90 s.` Refusals: `A raid or a ghost town is on - .townraid stop first.` (also said while a capital battle is on: stop that with `.townraid capital stop`) · `Unknown target - see .townraid list` · `The capitals have their own battle now: ...` · `The event bots are off (WowLegends.TownRaids.EventBots = 0): no town raids.` A battlefront at that town ends. Keys are lowercase, exact. Example: `.townraid start southshore` |
+| `.townraid stop` | Ends the raid or calls off its warning, and brings a fallen town back → `Town raid stopped.` The next scheduled raid comes one interval later. It does **not** stop a capital battle. |
+| `.townraid status` | `Town raids: ON \| hours 00-00 (...) \| every ~30 min \| ...`, then the fallen town if there is one, and `No raid. Next in ~N min` / `WARNING: ...` / the raid under way (barricades, banner, leader, raiders and defenders alive, minutes left). |
+| `.townraid list` | Every town: `<key> - <name> (<side>-held, levels N-N)`. 46 lines; the two capital gates are marked and cannot be raided with `start`. |
+| `.townraid capital start <stormwind\|orgrimmar>` | Starts that battle → `Capital battle started: the talk at the gate, then the battle.` Nothing given = Stormwind. Otherwise `The capital battle could not start: <reason>` - most often `the event bots are logging in - start it again in a minute`: send it again. Also refused while a town raid or its aftermath, or a battlefront near the gate, is on. |
+| `.townraid capital stop` | Ends the battle or calls off its warning → `Capital battle stopped - everyone sent home, the city back.` / `No capital battle on.` |
+| `.townraid capital status` | `Capital battle: none (on). By itself: every 3 h, next <city> in ~N min`, or the battle under way: phase, both leaders' health, bots and real players on each side, seconds left. |
+
+**Town keys** (key = town, levels; the side is who **holds** it - the other one attacks):
+
+| Region | Held by | Towns |
+|---|---|---|
+| Azeroth | Horde | `sepulcher`=Sepulcher (14-20) · `crossroads`=Crossroads (18-25) · `camptaurajo`=Camp Taurajo (20-26) · `sunrock`=Sunrock Retreat (23-29) · `splintertree`=Splintertree Post (26-32) · `tarrenmill`=Tarren Mill (29-35) · `hammerfall`=Hammerfall (36-42) · `gromgol`=Grom'gol Base Camp (37-43) · `stonard`=Stonard (38-44) · `kargath`=Kargath (39-45) |
+| Azeroth | Alliance | `sentinelhill`=Sentinel Hill (12-18) · `thelsamar`=Thelsamar (13-19) · `auberdine`=Auberdine (14-20) · `lakeshire`=Lakeshire (19-25) · `astranaar`=Astranaar (24-30) · `darkshire`=Darkshire (25-31) · `menethil`=Menethil Harbor (27-33) · `refugepointe`=Refuge Pointe (33-39) · `southshore`=Southshore (34-40) · `theramore`=Theramore (36-42) · `feathermoon`=Feathermoon Stronghold (44-50) |
+| Outland | Horde | `thrallmar`=Thrallmar (57-63) · `stonebreaker`=Stonebreaker Hold (59-65) · `zabrajin`=Zabra'jin (59-65) · `garadar`=Garadar (62-68) · `thunderlord`=Thunderlord Stronghold (62-68) · `shadowmoon`=Shadowmoon Village (64-70) |
+| Outland | Alliance | `honorhold`=Honor Hold (57-63) · `allerian`=Allerian Stronghold (59-65) · `telredor`=Telredor (59-65) · `sylvanaar`=Sylvanaar (62-68) · `telaar`=Telaar (62-68) · `wildhammer`=Wildhammer Stronghold (64-70) |
+| Northrend | Horde | `newagamand`=New Agamand (67-73) · `vengeance`=Vengeance Landing (67-73) · `warsong`=Warsong Hold (67-73) · `agmarshammer`=Agmar's Hammer (69-75) · `taunkale`=Taunka'le Village (70-76) · `conquesthold`=Conquest Hold (72-78) |
+| Northrend | Alliance | `valgarde`=Valgarde (67-73) · `valiancekeep`=Valiance Keep (67-73) · `wintergarde`=Wintergarde Keep (71-77) · `amberpine`=Amberpine Lodge (72-78) · `frosthold`=Frosthold (77-80) |
+
+*Addon: **Living World > Town raids**.*
 
 
 ---
@@ -518,6 +545,11 @@ These have **no in-game command**; they're `mod_wowlegends.conf` toggles (apply 
 - **The Adventurer's Guide** (v1.8.0, idea: **Nuclear Pasta**) — `WowLegends.Helper.Enabled` (0), `.AiAsk` (1), `.AskCooldown` (15).
 - **Bots, v1.8.0** — `WowLegends.RandomBots.KeepSet` (0; 1 = the same random bots after a restart, idea: **skelozard**), `WowLegends.LfgAuto.GearMatch` (1; `$lfg` bots geared close to your item level, idea: **Nuclear Pasta**), `.GearMargin` (10); `playerbots.conf` `AiPlayerbot.MinRandomBots` / `MaxRandomBots` now **200**.
 - **Warband Camps, v1.8.0** — `WowLegends.WarbandCamp.ClaimCooldownHours` (6, 0 = no wait), `.RestedRate` (**0 = off**; how many times an inn's rested rate builds by a camp's fire, idea: **Cardano**).
+- **Town raids (v1.9.0, §1.13)** — `WowLegends.TownRaids.Enabled` (**1**), `.IntervalMinutes` (30), `.StartHour` / `.EndHour` (0 / 0 = all day; e.g. 17 / 24 = evenings only), `.WarningSeconds` (300), `.Announce` (1), `.HonorReward` (100), `.Siege` (1), `.SiegeDurationMinutes` (20), `.SiegeBannerMinutes` (5), `.SiegeGhostTown` (1) and `.SiegeGhostTownMinutes` (30; the fallen town), `.CapitalBattle` (1), `.CapitalBattleEveryHours` (3; 0 = by hand only), `.CapitalBattleBotsPerSide` (20), `.EventBots` (1), `.EventBotsPerFaction` (120). The rest are in `mod_wowlegends.conf.dist`.
+- **`$lfg` group-size limits** (v1.9.0, idea: **Nuclear Pasta**) — `WowLegends.LfgAuto.MaxSizeOpenWorld` (0) and `.MaxSizeTown` (0): the biggest group `$lfg` fills in the open world and in towns and inns (5, 10, 20, 25 or 40; 0 = no cap). Inside a dungeon or raid, or for a named one, the full size still works.
+- **Mail between Horde and Alliance** (v1.9.0, idea: **StretchtGorilla**) — `WowLegends.CrossFactionMail` (0); needs a restart.
+- **Class spells learned automatically** (v1.9.0, idea: **StretchtGorilla**) — `WowLegends.AutoLearn.Enabled` (0), `.Pay` (1 = the trainer's price, 0 = free).
+- **Hunters and warlocks start with a pet** (v1.9.0, idea: **StretchtGorilla**) — `WowLegends.StartingPet.Enabled` (0).
 - **Natural LFG** (v1.6.0) — bots answer a spoken looking-for-group call: `WowLegends.LfgNatural.Enabled` (**0 — ships OFF**), `.Mode` (`offer` (default) or `auto`), `.MaxResponders` (4), `.Cooldown` (30 s), `.Range` (100 yd).
 - **Dungeon Clear spoken orders** (v1.6.0, §4) — `WowLegends.AiCommand.DungeonClear.Enabled` (1), on top of `AiCommand.Enabled`.
 - **Frostmind** (v1.6.0) — an archivist NPC; **ships off**: `WowLegends.Frostmind.Enabled` (**0**), `.AiAsk` (1).

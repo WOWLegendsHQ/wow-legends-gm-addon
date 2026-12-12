@@ -161,6 +161,7 @@ function WLGM.CreateChoice(parent, w, h, choices, placeholder, onSelect)
             menu = CreateFrame("Frame", nil, UIParent)
             menu:SetFrameStrata("FULLSCREEN_DIALOG")
             menu:EnableMouse(true)
+            menu:SetClampedToScreen(true)   -- long lists stay on screen
             WLGM.ApplyBackdrop(menu, "inset", 0.98, 0.05, 0.07, 0.10)
             menu:Hide(); menu._btns = {}; c.menu = menu
         end
