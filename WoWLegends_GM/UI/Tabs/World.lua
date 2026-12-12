@@ -3,7 +3,7 @@
 -- Innkeepers who know you and the duel crowd. Every row was read from the
 -- command tables and handlers in mod-wowlegends (wowlegends_bounty.cpp,
 -- _nemesis, _botlife, _innkeepers, _makgora_crowd); see GM_COMMANDS.md 1.12.
--- Town raids and the Terminator are v1.9.0 and deliberately absent.
+-- Town raids are v1.9.0 and deliberately absent.
 
 local addonName, WLGM = ...
 
