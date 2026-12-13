@@ -239,7 +239,7 @@ Read from the command tables in `wowlegends_bounty.cpp`, `_nemesis`, `_botlife`,
 
 ### 1.13 Town raids — `.townraid` **[GM]** *(v1.9.0, RA/console too)*
 
-Designed by **Cazius**. Read from `wowlegends_townraids.cpp` (2026-12-12). A war party of one faction's bots attacks a town of the other, the factions taking turns, all day about every 30 minutes; every 3 hours a battle for a capital. Gate: `WowLegends.TownRaids.Enabled` (**1 - on by default**); capital battles `WowLegends.TownRaids.CapitalBattle` (**1**). Both need the event bots (`WowLegends.TownRaids.EventBots`, 1). The commands work with `Enabled = 0` too: that switch only stops the scheduled raids.
+Needs repack v1.9.0 (out 13 December 2026, 17:00 UTC); on an older one the server answers that the command does not exist. Designed by **Cazius**. Read from `wowlegends_townraids.cpp` (2026-12-12). A war party of one faction's bots attacks a town of the other, the factions taking turns, all day about every 30 minutes; every 3 hours a battle for a capital. Gate: `WowLegends.TownRaids.Enabled` (**1 - on by default**); capital battles `WowLegends.TownRaids.CapitalBattle` (**1**). Both need the event bots (`WowLegends.TownRaids.EventBots`, 1). The commands work with `Enabled = 0` too: that switch only stops the scheduled raids.
 
 | Command | What it does |
 |---|---|
