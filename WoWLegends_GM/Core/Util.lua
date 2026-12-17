@@ -39,7 +39,7 @@ WLGM.tiers = {
 
 function WLGM.TierTag(level)
     local t = WLGM.tiers[level or 0] or WLGM.tiers[0]
-    return t.color .. t.name .. WLGM.colors.reset
+    return t.color .. WLGM.T(t.name) .. WLGM.colors.reset
 end
 
 -- ─── Print ─────────────────────────────────────────────────────────────────

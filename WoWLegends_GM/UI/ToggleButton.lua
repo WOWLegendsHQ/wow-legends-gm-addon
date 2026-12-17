@@ -2,13 +2,14 @@
 -- Draggable launcher button. Click → toggle panel. SHIFT-drag → reposition.
 
 local addonName, WLGM = ...
+local T = WLGM.T
 
 local SIZE = 32
 
 function WLGM.Toggle()
     local f = WoWLegendsGM_MainFrame
     if not f then
-        WLGM.Warn("main frame not created — run /wlgm debug.")
+        WLGM.Warn(T("main frame not created - run /wlgm debug."))
         return
     end
     if f:IsShown() then f:Hide() else f:Show(); f:Raise() end
@@ -53,9 +54,9 @@ local function createToggleButton()
     b:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
         GameTooltip:SetText("WoW Legends GM", 1, 0.79, 0.30)
-        GameTooltip:AddLine("Click to toggle the GM panel.", 1, 1, 1)
-        GameTooltip:AddLine("SHIFT-drag to move this button.", 0.7, 0.7, 0.7)
-        GameTooltip:AddLine("/wlgm reset to recenter everything.", 0.5, 0.5, 0.5)
+        GameTooltip:AddLine(T("Click to toggle the GM panel."), 1, 1, 1)
+        GameTooltip:AddLine(T("SHIFT-drag to move this button."), 0.7, 0.7, 0.7)
+        GameTooltip:AddLine(T("/wlgm reset to recenter everything."), 0.5, 0.5, 0.5)
         GameTooltip:Show()
     end)
     b:SetScript("OnLeave", function() GameTooltip:Hide() end)

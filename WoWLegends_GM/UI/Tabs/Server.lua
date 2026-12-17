@@ -55,7 +55,7 @@ local Status = {
       args={ {key="state",placeholder="on / off",width=90} },
       tooltip="Open or close the world to new client connections. 'on' blocks new logins; 'off' reopens." },
     { id="srv_loglevel", label="Set log level", format=".server set loglevel %s %s %s", level=4, group="Server",
-      args={ {key="facility",placeholder="appender|logger",width=130}, {key="name",placeholder="name",width=110}, {key="level",placeholder="0-6",numeric=true,width=60} },
+      args={ {key="facility",placeholder="appender / logger",width=130}, {key="name",placeholder="name",width=110}, {key="level",placeholder="0-6",numeric=true,width=60} },
       tooltip="Change a log facility's verbosity at runtime.\nfacility: appender (a) or logger (l).\nlevel: 0 disabled, 1 trace, 2 debug, 3 info, 4 warn, 5 error, 6 fatal." },
     { id="srv_corpses", label="Expire corpses", format=".server corpses", level=2, group="Server",
       tooltip="Trigger an immediate corpse-expiry check across the world." },
@@ -156,10 +156,10 @@ local Save = {
 
 -- ─── Legend Roads + AI telemetry (WL, v1.4.0) ──────────────────────────────
 local WORLD_MAPS = {
-    { text = "0 - Eastern Kingdoms", value = "0" },
-    { text = "1 - Kalimdor",         value = "1" },
-    { text = "530 - Outland",        value = "530" },
-    { text = "571 - Northrend",      value = "571" },
+    { prefix = "0 - ", text = "Eastern Kingdoms", value = "0" },
+    { prefix = "1 - ", text = "Kalimdor",         value = "1" },
+    { prefix = "530 - ", text = "Outland",        value = "530" },
+    { prefix = "571 - ", text = "Northrend",      value = "571" },
 }
 local LegendRoads = {
     { id="lr_status", label="Roads status", format=".wlpaths status", level=3, wl=true, group="Server",

@@ -62,14 +62,14 @@ function WLGM.ToggleFavorite(def)
     local k = favKey(def)
     if d.favorites[k] then
         d.favorites[k] = nil
-        WLGM.Print("unpinned " .. (def.label or k))
+        WLGM.Print(WLGM.TF("unpinned %s", WLGM.T(def.label or k)))
     else
         local copy = {}
         for ck, cv in pairs(def) do
             if type(cv) ~= "function" then copy[ck] = cv end
         end
         d.favorites[k] = copy
-        WLGM.Print("pinned " .. WLGM.colors.brand .. (def.label or k) .. WLGM.colors.reset .. " to Favorites")
+        WLGM.Print(WLGM.TF("pinned %s to Favorites", WLGM.colors.brand .. WLGM.T(def.label or k) .. WLGM.colors.reset))
     end
     if WLGM.RefreshFavoritesTab then WLGM.RefreshFavoritesTab() end
 end

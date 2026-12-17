@@ -205,10 +205,10 @@ local Character = {
       args={ {key="name",placeholder="char name",width=150} },
       tooltip="Permanently delete the named character. Irreversible." },
     { id="char_deleted_restore", label="Restore deleted", format=".character deleted restore %s", level=3, group="Player",
-      args={ {key="ref",placeholder="guid|name",width=140} },
+      args={ {key="ref",placeholder="guid / name",width=140} },
       tooltip="Restore a deleted character by GUID or name." },
     { id="char_deleted_delete", label="Delete deleted", format=".character deleted delete %s", level=4, group="Player", danger=true,
-      args={ {key="ref",placeholder="guid|name",width=140} },
+      args={ {key="ref",placeholder="guid / name",width=140} },
       tooltip="Completely and permanently delete the named/GUID deleted character." },
 }
 
@@ -280,7 +280,7 @@ local Groups = {
     { id="inst_listbinds", label="List instance binds", format=".instance listbinds", level=1, group="Player",
       tooltip="List the instance binds of the selected player." },
     { id="inst_unbind", label="Unbind instance", format=".instance unbind %s", level=2, group="Player", danger=true,
-      args={ {key="map",placeholder="mapid|all",width=110} },
+      args={ {key="map",placeholder="mapid / all",width=110} },
       tooltip="Clear all or some of the player's instance binds." },
     { id="pet_create", label="Create pet", format=".pet create", level=2, group="Player",
       tooltip="Create a pet from the selected creature." },

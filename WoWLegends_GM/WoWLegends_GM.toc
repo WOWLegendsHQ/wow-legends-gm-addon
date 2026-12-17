@@ -2,16 +2,32 @@
 ## Title: |cffffc94dWoW Legends|r GM
 ## Notes: In-game GM toolkit for WoW Legends (WotLK 3.3.5a / AzerothCore) — every command one click away, plus the WL-exclusive Companion, Hardcore, Paths, World PvP, Battlefronts, Dungeon Clear and PlayerBot panels.
 ## Author: WoW Legends (timoinglin)
-## Version: 0.5.0
+## Version: 0.6.0
 ## SavedVariables: WoWLegendsGM_DB
 ## X-Website: https://wow-legends.eu
 ## DefaultState: enabled
 
 # ─── Core ─────────────────────────────────────────────────────────────────
 Core\Init.lua
+Core\Locale.lua
 Core\Util.lua
 Core\SavedVars.lua
 Core\CommandRunner.lua
+
+# ─── Languages (see Locales\README.txt) ───────────────────────────────────
+# Every language of the 3.3.5a client is listed; the game skips the files that
+# are not there, so a new translation only has to be put into the folder.
+Locales\enUS.lua
+Locales\deDE.lua
+Locales\esES.lua
+Locales\esMX.lua
+Locales\frFR.lua
+Locales\itIT.lua
+Locales\koKR.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
 
 # ─── Data ─────────────────────────────────────────────────────────────────
 Data\Catalog.lua

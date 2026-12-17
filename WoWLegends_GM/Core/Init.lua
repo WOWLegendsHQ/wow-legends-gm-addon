@@ -24,6 +24,7 @@ WLGM.defaults = {
     activeTab = 1,
     subTabs   = {},          -- per-tab remembered sub-tab index, keyed by tab id
     minimap   = { hide = false },
+    language  = "auto",       -- or a language code, e.g. "deDE"
     confirmDanger = true,     -- show confirm popup for danger commands
 }
 
@@ -84,6 +85,7 @@ events:SetScript("OnEvent", function(self, event, name)
         WoWLegendsGM_DB = WoWLegendsGM_DB or {}
         copyDefaults(WLGM.defaults, WoWLegendsGM_DB)
         WLGM.db = WoWLegendsGM_DB
+        WLGM.InitLocale(WLGM.db.language)
     elseif event == "PLAYER_LOGIN" then
         for i, fn in ipairs(WLGM._loginHandlers or {}) do
             local ok, err = pcall(fn)
@@ -113,13 +115,21 @@ SlashCmdList["WLGM"] = function(msg)
         copyDefaults(WLGM.defaults, WLGM.db)
         if WLGM.RestoreMainFramePosition then WLGM.RestoreMainFramePosition() end
         if WLGM.RestoreButtonPosition then WLGM.RestoreButtonPosition() end
-        WLGM.Print("positions reset.")
+        WLGM.Print(WLGM.T("positions reset."))
     elseif lcmd == "show" then
         if WoWLegendsGM_MainFrame then WoWLegendsGM_MainFrame:Show() end
     elseif lcmd == "hide" then
         if WoWLegendsGM_MainFrame then WoWLegendsGM_MainFrame:Hide() end
     elseif lcmd == "debug" then
         WLGM.DumpDebug()
+    elseif lcmd == "lang" or lcmd:sub(1, 5) == "lang " then
+        local want = msg:sub(6):gsub("%s+", "")
+        if want:lower() == "auto" then want = "auto" end
+        if want ~= "" and WLGM.SetLanguage(want) then
+            WLGM.AskReload()
+        else
+            WLGM.Print(WLGM.TF("usage: /wlgm lang <code>. Installed: %s", "auto, " .. table.concat(WLGM.InstalledLocales(), ", ")))
+        end
     elseif lcmd:sub(1, 6) == "search" then
         if WLGM.OpenSearch then WLGM.OpenSearch(msg:sub(7)) end
     else
@@ -133,6 +143,7 @@ function WLGM.DumpDebug()
     local function pp(label, val) DEFAULT_CHAT_FRAME:AddMessage("  " .. label .. ": " .. tostring(val)) end
     DEFAULT_CHAT_FRAME:AddMessage(c.accent .. WLGM.name .. " debug" .. c.reset .. "  v" .. WLGM.version)
     pp("MainFrame", WoWLegendsGM_MainFrame)
+    pp("language", tostring(WLGM.locale) .. " (client " .. tostring(GetLocale()) .. ", setting " .. tostring(WLGM.db and WLGM.db.language) .. ")")
     pp("ToggleButton", WoWLegendsGM_ToggleButton)
     pp("tabs registered", WLGM.tabs and #WLGM.tabs or 0)
     pp("catalog entries", WLGM.Catalog and #WLGM.Catalog or 0)
@@ -142,7 +153,6 @@ function WLGM.DumpDebug()
         { "Util",          WLGM.colors },
         { "SavedVars",     WLGM.PushHistory },
         { "CommandRunner", WLGM.RunCommand },
-        { "Commands",      WLGM.Commands },
         { "Catalog",       WLGM.Catalog },
         { "Teleports",     WLGM.Teleports },
         { "ConfirmDialog", StaticPopupDialogs and StaticPopupDialogs["WLGM_CONFIRM_CMD"] },

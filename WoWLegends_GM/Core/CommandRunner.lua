@@ -2,6 +2,7 @@
 -- The single chokepoint for sending dot-commands to the server.
 
 local addonName, WLGM = ...
+local T, TF = WLGM.T, WLGM.TF
 
 -- Deliver a dot-command. AzerothCore (like TrinityCore) intercepts messages
 -- that begin with the command prefix in the chat handler BEFORE they are
@@ -39,7 +40,7 @@ function WLGM.RunBotOrder(text, opts)
     if scope == "whisper" then
         local bot = opts.bot
         if WLGM.IsBlank(bot) then bot = UnitName("target") end
-        if WLGM.IsBlank(bot) then WLGM.Warn("no bot targeted to whisper the order to."); return end
+        if WLGM.IsBlank(bot) then WLGM.Warn(T("no bot targeted to whisper the order to.")); return end
         SendChatMessage(text, "WHISPER", nil, bot)
     elseif scope == "raid" then
         SendChatMessage(text, (GetNumRaidMembers and GetNumRaidMembers() > 0) and "RAID" or "PARTY")
@@ -52,7 +53,7 @@ end
 -- Build a command string from a def + a table of arg values keyed by arg.key.
 -- Returns (string) or (nil, errorMessage).
 function WLGM.BuildLine(def, values)
-    if not def or not def.format then return nil, "no command" end
+    if not def or not def.format then return nil, T("no command") end
     local args = def.args or {}
     if #args == 0 then return def.format end
 
@@ -63,12 +64,12 @@ function WLGM.BuildLine(def, values)
             if arg.optional then
                 v = arg.default or ""
             else
-                return nil, "missing: " .. (arg.placeholder or arg.key)
+                return nil, TF("missing: %s", T(arg.placeholder or arg.key))
             end
         end
         if arg.numeric and not WLGM.IsBlank(v) then
             local n = tonumber(v)
-            if not n then return nil, (arg.placeholder or arg.key) .. " must be a number" end
+            if not n then return nil, TF("%s must be a number", T(arg.placeholder or arg.key)) end
             v = tostring(n)
         end
         resolved[i] = v
@@ -96,7 +97,7 @@ function WLGM.PreviewLine(def, values)
     local line = def.format or ""
     for _, arg in ipairs(def.args or {}) do
         local v = values and values[arg.key]
-        local sub = (v and v ~= "" and v) or ("<" .. (arg.placeholder or arg.key) .. ">")
+        local sub = (v and v ~= "" and v) or ("<" .. T(arg.placeholder or arg.key) .. ">")
         line = line:gsub("%%s", sub:gsub("%%", "%%%%"), 1)
     end
     if def.send == "bot" and line:sub(1, 1) ~= "$" then line = "$" .. line end
@@ -108,7 +109,7 @@ end
 function WLGM.Probe(line)
     line = WLGM.Trim(line or "")
     if line == "" then
-        WLGM.Print("usage: /wlgm probe <command>")
+        WLGM.Print(T("usage: /wlgm probe <command>"))
         return
     end
     if not line:match("^[%./]") then line = "." .. line end
@@ -126,7 +127,7 @@ function WLGM.Probe(line)
         listener:UnregisterAllEvents()
         listener:SetScript("OnEvent", nil)
         if #capture == 0 then
-            DEFAULT_CHAT_FRAME:AddMessage("  " .. WLGM.colors.muted .. "(no system response in 2s)" .. WLGM.colors.reset)
+            DEFAULT_CHAT_FRAME:AddMessage("  " .. WLGM.colors.muted .. T("(no system response in 2s)") .. WLGM.colors.reset)
         else
             for _, msg in ipairs(capture) do
                 DEFAULT_CHAT_FRAME:AddMessage("  " .. WLGM.colors.accent .. ">" .. WLGM.colors.reset .. " " .. msg)

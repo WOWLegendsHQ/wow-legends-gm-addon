@@ -49,6 +49,13 @@ An in-game GM toolkit for **[WoW Legends](https://wow-legends.eu/)** (WotLK 3.3.
 
 ---
 
+## Languages
+**English** and **German** are included. The addon follows your game client; the box at the bottom right of the window (or `/wlgm lang deDE`) picks another one.
+
+Want it in your language? Copy `Locales/enUS.lua`, rename the copy (e.g. `frFR.lua`), translate the right-hand side and restart the game. Nothing else has to be changed, and whatever you leave out stays English. The steps are in [`Locales/README.txt`](WoWLegends_GM/Locales/README.txt). Send us your file and we ship it with your name.
+
+Commands, the command descriptions in the Search tab and the server's own replies stay English.
+
 ## Two command types
 
 WoW Legends bots respond to **two** kinds of command, and the addon sends each one correctly:

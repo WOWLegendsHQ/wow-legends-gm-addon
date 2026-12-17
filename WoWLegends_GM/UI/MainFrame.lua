@@ -2,6 +2,7 @@
 -- Movable parent window: header, left tab rail, content area, footer legend.
 
 local addonName, WLGM = ...
+local T, TF = WLGM.T, WLGM.TF
 
 local FRAME_W, FRAME_H = 940, 588
 local HEADER_H = 32
@@ -64,7 +65,7 @@ local function buildAllTabs()
 
     local prev
     for i, tab in ipairs(WLGM.tabs) do
-        local label = tab.label
+        local label = T(tab.label)
         if tab.wl then label = "* " .. label end
         local btn = WLGM.MakeFlatButton(rail, RAIL_W - 12, 30, label, { padLeft = 10, font = "GameFontNormal" })
         btn.bg:SetTexture(0, 0, 0, 0)
@@ -145,9 +146,9 @@ local function createMainFrame()
         local n = UnitName("target")
         if n and n ~= "" then
             local _, cls = UnitClass("target")
-            targetFS:SetText(WLGM.colors.muted .. "Target: " .. WLGM.colors.reset .. WLGM.colors.accent .. n .. WLGM.colors.reset)
+            targetFS:SetText(WLGM.colors.muted .. T("Target:") .. " " .. WLGM.colors.reset .. WLGM.colors.accent .. n .. WLGM.colors.reset)
         else
-            targetFS:SetText(WLGM.colors.muted .. "No target" .. WLGM.colors.reset)
+            targetFS:SetText(WLGM.colors.muted .. T("No target") .. WLGM.colors.reset)
         end
     end
     f:RegisterEvent("PLAYER_TARGET_CHANGED")
@@ -174,8 +175,15 @@ local function createMainFrame()
     local legend = footer:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     legend:SetPoint("LEFT", footer, "LEFT", 4, 0)
     local parts = {}
-    for i = 0, 5 do table.insert(parts, WLGM.tiers[i].color .. WLGM.tiers[i].name .. WLGM.colors.reset) end
-    legend:SetText(table.concat(parts, "  ") .. "    " .. WLGM.colors.legend .. "* WoW Legends exclusive" .. WLGM.colors.reset)
+    for i = 0, 5 do table.insert(parts, WLGM.tiers[i].color .. T(WLGM.tiers[i].name) .. WLGM.colors.reset) end
+    legend:SetText(table.concat(parts, "  ") .. "    " .. WLGM.colors.legend .. "* " .. T("WoW Legends exclusive") .. WLGM.colors.reset)
+
+    -- Language choice. Filled at login: the saved setting is not known yet here.
+    local lang = WLGM.CreateChoice(footer, 120, 18, {}, "Language: auto", function(code)
+        if code ~= WLGM.db.language and WLGM.SetLanguage(code) then WLGM.AskReload() end
+    end)
+    lang:SetPoint("RIGHT", footer, "RIGHT", -4, 0)
+    f.langChoice = lang
 
     f.tabRail = buildRail(f)
     f:Hide()
@@ -183,15 +191,23 @@ local function createMainFrame()
 end
 
 WLGM.AddLogin(function()
-    if not WoWLegendsGM_MainFrame then createMainFrame() end
+    -- Not earlier: the language is only known once the saved settings are loaded.
+    if not WoWLegendsGM_MainFrame then
+        local ok, err = pcall(createMainFrame)
+        if not ok then
+            WLGM._mainFrameLoadError = tostring(err)
+            error(err, 0)
+        end
+    end
     WLGM.RestoreMainFramePosition()
+    local opts = { { text = "Language: auto", value = "auto" } }
+    for _, code in ipairs(WLGM.InstalledLocales()) do
+        opts[#opts + 1] = { text = WLGM.localeNames[code] or code, value = code, raw = true }
+    end
+    local lang = WoWLegendsGM_MainFrame.langChoice
+    lang.SetChoices(opts)
+    lang.SetValue(WLGM.db.language)
     buildAllTabs()
     if WLGM.db and WLGM.db.frame and WLGM.db.frame.shown then WoWLegendsGM_MainFrame:Show() end
 end)
 
--- Create the shell early so tab files can reference it; surface load errors.
-local ok, err = pcall(createMainFrame)
-if not ok then
-    DEFAULT_CHAT_FRAME:AddMessage("|cffff0000WLGM MainFrame ERROR:|r " .. tostring(err))
-    WLGM._mainFrameLoadError = tostring(err)
-end

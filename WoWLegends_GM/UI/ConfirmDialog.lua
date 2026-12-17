@@ -4,7 +4,7 @@
 local addonName, WLGM = ...
 
 StaticPopupDialogs["WLGM_CONFIRM_CMD"] = {
-    text = "|cffffc94dWoW Legends GM|r\n\nRun this command?\n\n|cffffd100%s|r",
+    text = "%s",   -- set below, once the language is known
     button1 = YES,
     button2 = NO,
     OnAccept = function(self)
@@ -18,3 +18,24 @@ StaticPopupDialogs["WLGM_CONFIRM_CMD"] = {
     preferredIndex = 3,   -- avoid UIParent taint on 3.3.5a
     showAlert = true,
 }
+
+-- After a language change: the texts are set while the window is built.
+StaticPopupDialogs["WLGM_RELOAD_UI"] = {
+    text = "%s",
+    button1 = YES,
+    button2 = NO,
+    OnAccept = function() ReloadUI() end,
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+    preferredIndex = 3,
+}
+
+function WLGM.AskReload()
+    StaticPopup_Show("WLGM_RELOAD_UI", "|cffffc94dWoW Legends GM|r\n\n" .. WLGM.T("Reload the interface now to change the language?"))
+end
+
+WLGM.AddLogin(function()
+    StaticPopupDialogs["WLGM_CONFIRM_CMD"].text = "|cffffc94dWoW Legends GM|r\n\n"
+        .. WLGM.T("Run this command?"):gsub("%%", "%%%%") .. "\n\n|cffffd100%s|r"
+end)

@@ -10,7 +10,7 @@ WLGM.RegisterTab({
 
         local empty = content:CreateFontString(nil, "OVERLAY", "GameFontDisable")
         empty:SetPoint("TOP", content, "TOP", 0, -40)
-        empty:SetText("No favorites yet.\nRight-click any command to pin it here.")
+        empty:SetText(WLGM.T("No favorites yet.\nRight-click any command to pin it here."))
         empty:SetJustifyH("CENTER")
 
         local holder

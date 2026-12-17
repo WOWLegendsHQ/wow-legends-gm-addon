@@ -13,3 +13,4 @@ desktop.ini
 
 # Lua bytecode
 *.luac
+__pycache__/

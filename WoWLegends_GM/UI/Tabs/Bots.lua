@@ -6,6 +6,7 @@
 -- bots) or WHISPER (just the targeted bot).
 
 local addonName, WLGM = ...
+local T, TF = WLGM.T, WLGM.TF
 
 -- Shared order scope for every bot-order ($) row in this tab.
 local botScope = "party"
@@ -119,7 +120,7 @@ local function talkBuilder(parent)
     child:SetWidth(744)
     local blocks = {
         { nil,
-          WLGM.colors.muted .. "Talk to your bots in plain English - no commands. Server gate: WowLegends.AiCommand.Enabled = 1 (on by default since v1.9.0). The exact phrases below are deterministic and work with NO AI backend configured; free-form sentences need an AI backend. $-prefixed orders always work regardless." .. WLGM.colors.reset },
+          "Talk to your bots in plain English - no commands. Server gate: WowLegends.AiCommand.Enabled = 1 (on by default since v1.9.0). The exact phrases below are deterministic and work with NO AI backend configured; free-form sentences need an AI backend. $-prefixed orders always work regardless." },
         { "Whisper one bot (no $)",
           "follow - stay - attack - flee - drink - eat - come here - go home - attack the <mob name>\n'go home' pre-checks the hearthstone cooldown ('My hearthstone is still cooling down.'). 'attack the <mob>' finds the mob within 60 yds of YOU and sets your target. The bot answers with one ack ('On it - right behind you.') or an honest refusal ('Pulling is a tank's job - I'm not built for it.')." },
         { "Talk to the whole group (party/raid/say/yell)",
@@ -140,7 +141,7 @@ local function talkBuilder(parent)
         fs:SetPoint("TOPLEFT", child, "TOPLEFT", 8, -y)
         fs:SetWidth(724)
         fs:SetJustifyH("LEFT")
-        fs:SetText(b[2])
+        fs:SetText(b[1] and T(b[2]) or (WLGM.colors.muted .. T(b[2]) .. WLGM.colors.reset))
         y = y + fs:GetStringHeight() + 14
     end
     child:SetHeight(math.max(y, 80))
@@ -178,6 +179,8 @@ local SPECS = {
                 {"Balance (PvP)","balance pvp","DPS"}, {"Feral (Cat) (PvP)","cat pvp","DPS"}, {"Restoration (PvP)","resto pvp","Healer"} },
 }
 
+WLGM.BotSpecs = SPECS   -- read by tools/gen_locale.py
+
 local Roles = {
     order("r_report",  "Current spec",  "talents",          "Report the bot's current spec + help."),
     order("r_list",    "List spec names", "talents spec list", "Whisper the bot for its OWN valid premade spec names, live from the server config. These are exactly the names the dropdown above sends."),
@@ -199,9 +202,9 @@ local function rolesBuilder(parent)
     info:SetWidth(724)
     info:SetJustifyH("LEFT")
     info:SetText(WLGM.colors.muted
-        .. "A bot's dungeon role (tank / healer / dps) IS its spec. Target a bot and pick a spec below: the addon whispers the exact "
+        .. T("A bot's dungeon role (tank / healer / dps) IS its spec. Target a bot and pick a spec below: the addon whispers the exact "
         .. "premade name the server expects (e.g. 'prot pve' - NOT the tree name the bot reports, so no more 'Spec protection not found'), "
-        .. "then auto-fires $autogear so the bot re-gears for the new spec (shield for a fresh tank, etc.)." .. WLGM.colors.reset)
+        .. "then auto-fires $autogear so the bot re-gears for the new spec (shield for a fresh tank, etc.).") .. WLGM.colors.reset)
 
     local y = 8 + info:GetStringHeight() + 14
 
@@ -211,19 +214,19 @@ local function rolesBuilder(parent)
 
     local setLbl = child:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     setLbl:SetPoint("TOPLEFT", child, "TOPLEFT", 8, -y - 4)
-    setLbl:SetText(WLGM.colors.label .. "Set spec:" .. WLGM.colors.reset)
+    setLbl:SetText(WLGM.colors.label .. T("Set spec:") .. WLGM.colors.reset)
 
     local dd = WLGM.CreateChoice(child, 250, 22, {}, "pick a spec...", function(send)
         local bot = UnitName("target")
         if WLGM.IsBlank(bot) or not UnitIsPlayer("target") then
-            WLGM.Warn("target one of your bots first.")
+            WLGM.Warn(T("target one of your bots first."))
             return
         end
         WLGM.RunBotOrder("talents spec " .. send, { scope = "whisper", bot = bot })
         WLGM.After(AUTOGEAR_DELAY, function()
             WLGM.RunBotOrder("autogear", { scope = "whisper", bot = bot })
         end)
-        WLGM.Print("spec '" .. send .. "' -> " .. WLGM.colors.accent .. bot .. WLGM.colors.reset .. " (autogear follows)")
+        WLGM.Print(TF("spec '%s' -> %s (autogear follows)", send, WLGM.colors.accent .. bot .. WLGM.colors.reset))
     end)
     dd:SetPoint("LEFT", setLbl, "RIGHT", 10, 0)
     y = y + 30
@@ -238,18 +241,18 @@ local function rolesBuilder(parent)
         if specs then
             local opts = {}
             for _, s in ipairs(specs) do
-                opts[#opts + 1] = { text = s[1] .. (s[3] and ("  -  " .. s[3]) or ""), value = s[2] }
+                opts[#opts + 1] = { text = s[1], suffix = s[3] and ("  -  " .. T(s[3])) or "", value = s[2] }
             end
             dd.SetChoices(opts)
             dd.SetValue(nil)
             local cls = UnitClass("target")
-            targetFS:SetText(WLGM.colors.muted .. "Bot: " .. WLGM.colors.reset
+            targetFS:SetText(WLGM.colors.muted .. T("Bot:") .. " " .. WLGM.colors.reset
                 .. WLGM.colors.accent .. name .. WLGM.colors.reset
                 .. WLGM.colors.muted .. "  (" .. (cls or "?") .. ")" .. WLGM.colors.reset)
         else
             dd.SetChoices({})
             dd.SetValue(nil)
-            targetFS:SetText(WLGM.colors.warn .. "Target one of your bots to set its spec." .. WLGM.colors.reset)
+            targetFS:SetText(WLGM.colors.warn .. T("Target one of your bots to set its spec.") .. WLGM.colors.reset)
         end
     end
     local watcher = CreateFrame("Frame", nil, child)
@@ -281,11 +284,11 @@ local function buildScopeSelector(parent)
 
     local lbl = bar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     lbl:SetPoint("LEFT", bar, "LEFT", 4, 0)
-    lbl:SetText(WLGM.colors.muted .. "Send $ orders to:" .. WLGM.colors.reset)
+    lbl:SetText(WLGM.colors.muted .. T("Send $ orders to:") .. WLGM.colors.reset)
 
-    local partyBtn = WLGM.MakeFlatButton(bar, 150, 20, "All my bots (party)", { justify = "CENTER" })
+    local partyBtn = WLGM.MakeFlatButton(bar, 150, 20, T("All my bots (party)"), { justify = "CENTER" })
     partyBtn:SetPoint("LEFT", lbl, "RIGHT", 8, 0)
-    local whisBtn = WLGM.MakeFlatButton(bar, 150, 20, "Targeted bot (whisper)", { justify = "CENTER" })
+    local whisBtn = WLGM.MakeFlatButton(bar, 150, 20, T("Targeted bot (whisper)"), { justify = "CENTER" })
     whisBtn:SetPoint("LEFT", partyBtn, "RIGHT", 6, 0)
 
     local function refresh()
@@ -303,7 +306,7 @@ local function buildScopeSelector(parent)
 
     local note = bar:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     note:SetPoint("LEFT", whisBtn, "RIGHT", 12, 0)
-    note:SetText("Whisper needs a bot targeted")
+    note:SetText(T("Whisper needs a bot targeted"))
     return bar
 end
 

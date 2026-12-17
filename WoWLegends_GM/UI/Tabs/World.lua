@@ -7,18 +7,7 @@
 
 local addonName, WLGM = ...
 
-local function section(info, rows, opts)
-    return function(parent)
-        local fs = parent:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-        fs:SetPoint("TOPLEFT", parent, "TOPLEFT", 8, -8)
-        fs:SetPoint("TOPRIGHT", parent, "TOPRIGHT", -8, -8)
-        fs:SetJustifyH("LEFT")
-        fs:SetText(WLGM.colors.muted .. info .. WLGM.colors.reset)
-        local lo = opts or {}
-        lo.yTop = 8 + fs:GetStringHeight() + 14
-        WLGM.LayoutRows(parent, rows, lo)
-    end
-end
+local section = WLGM.InfoSection
 
 -- Most bounty/nemesis commands take a character NAME, not a selection; leaving
 -- the box blank fills in your current target.
@@ -151,54 +140,54 @@ local Crowd = {
 -- .townraid list prints the server's own list. (H) / (A) = who holds the town.
 local TOWNS = {
     Azeroth = {
-        { text = "Sentinel Hill (A, 12-18)", value = "sentinelhill" },
-        { text = "Thelsamar (A, 13-19)", value = "thelsamar" },
-        { text = "Auberdine (A, 14-20)", value = "auberdine" },
-        { text = "Sepulcher (H, 14-20)", value = "sepulcher" },
-        { text = "Crossroads (H, 18-25)", value = "crossroads" },
-        { text = "Lakeshire (A, 19-25)", value = "lakeshire" },
-        { text = "Camp Taurajo (H, 20-26)", value = "camptaurajo" },
-        { text = "Sunrock Retreat (H, 23-29)", value = "sunrock" },
-        { text = "Astranaar (A, 24-30)", value = "astranaar" },
-        { text = "Darkshire (A, 25-31)", value = "darkshire" },
-        { text = "Splintertree Post (H, 26-32)", value = "splintertree" },
-        { text = "Menethil Harbor (A, 27-33)", value = "menethil" },
-        { text = "Tarren Mill (H, 29-35)", value = "tarrenmill" },
-        { text = "Refuge Pointe (A, 33-39)", value = "refugepointe" },
-        { text = "Southshore (A, 34-40)", value = "southshore" },
-        { text = "Hammerfall (H, 36-42)", value = "hammerfall" },
-        { text = "Theramore (A, 36-42)", value = "theramore" },
-        { text = "Grom'gol Base Camp (H, 37-43)", value = "gromgol" },
-        { text = "Stonard (H, 38-44)", value = "stonard" },
-        { text = "Kargath (H, 39-45)", value = "kargath" },
-        { text = "Feathermoon Stronghold (A, 44-50)", value = "feathermoon" },
+        { text = "Sentinel Hill", suffix = " (A, 12-18)", value = "sentinelhill" },
+        { text = "Thelsamar", suffix = " (A, 13-19)", value = "thelsamar" },
+        { text = "Auberdine", suffix = " (A, 14-20)", value = "auberdine" },
+        { text = "Sepulcher", suffix = " (H, 14-20)", value = "sepulcher" },
+        { text = "Crossroads", suffix = " (H, 18-25)", value = "crossroads" },
+        { text = "Lakeshire", suffix = " (A, 19-25)", value = "lakeshire" },
+        { text = "Camp Taurajo", suffix = " (H, 20-26)", value = "camptaurajo" },
+        { text = "Sunrock Retreat", suffix = " (H, 23-29)", value = "sunrock" },
+        { text = "Astranaar", suffix = " (A, 24-30)", value = "astranaar" },
+        { text = "Darkshire", suffix = " (A, 25-31)", value = "darkshire" },
+        { text = "Splintertree Post", suffix = " (H, 26-32)", value = "splintertree" },
+        { text = "Menethil Harbor", suffix = " (A, 27-33)", value = "menethil" },
+        { text = "Tarren Mill", suffix = " (H, 29-35)", value = "tarrenmill" },
+        { text = "Refuge Pointe", suffix = " (A, 33-39)", value = "refugepointe" },
+        { text = "Southshore", suffix = " (A, 34-40)", value = "southshore" },
+        { text = "Hammerfall", suffix = " (H, 36-42)", value = "hammerfall" },
+        { text = "Theramore", suffix = " (A, 36-42)", value = "theramore" },
+        { text = "Grom'gol Base Camp", suffix = " (H, 37-43)", value = "gromgol" },
+        { text = "Stonard", suffix = " (H, 38-44)", value = "stonard" },
+        { text = "Kargath", suffix = " (H, 39-45)", value = "kargath" },
+        { text = "Feathermoon Stronghold", suffix = " (A, 44-50)", value = "feathermoon" },
     },
     Outland = {
-        { text = "Honor Hold (A, 57-63)", value = "honorhold" },
-        { text = "Thrallmar (H, 57-63)", value = "thrallmar" },
-        { text = "Allerian Stronghold (A, 59-65)", value = "allerian" },
-        { text = "Stonebreaker Hold (H, 59-65)", value = "stonebreaker" },
-        { text = "Telredor (A, 59-65)", value = "telredor" },
-        { text = "Zabra'jin (H, 59-65)", value = "zabrajin" },
-        { text = "Garadar (H, 62-68)", value = "garadar" },
-        { text = "Sylvanaar (A, 62-68)", value = "sylvanaar" },
-        { text = "Telaar (A, 62-68)", value = "telaar" },
-        { text = "Thunderlord Stronghold (H, 62-68)", value = "thunderlord" },
-        { text = "Shadowmoon Village (H, 64-70)", value = "shadowmoon" },
-        { text = "Wildhammer Stronghold (A, 64-70)", value = "wildhammer" },
+        { text = "Honor Hold", suffix = " (A, 57-63)", value = "honorhold" },
+        { text = "Thrallmar", suffix = " (H, 57-63)", value = "thrallmar" },
+        { text = "Allerian Stronghold", suffix = " (A, 59-65)", value = "allerian" },
+        { text = "Stonebreaker Hold", suffix = " (H, 59-65)", value = "stonebreaker" },
+        { text = "Telredor", suffix = " (A, 59-65)", value = "telredor" },
+        { text = "Zabra'jin", suffix = " (H, 59-65)", value = "zabrajin" },
+        { text = "Garadar", suffix = " (H, 62-68)", value = "garadar" },
+        { text = "Sylvanaar", suffix = " (A, 62-68)", value = "sylvanaar" },
+        { text = "Telaar", suffix = " (A, 62-68)", value = "telaar" },
+        { text = "Thunderlord Stronghold", suffix = " (H, 62-68)", value = "thunderlord" },
+        { text = "Shadowmoon Village", suffix = " (H, 64-70)", value = "shadowmoon" },
+        { text = "Wildhammer Stronghold", suffix = " (A, 64-70)", value = "wildhammer" },
     },
     Northrend = {
-        { text = "New Agamand (H, 67-73)", value = "newagamand" },
-        { text = "Valgarde (A, 67-73)", value = "valgarde" },
-        { text = "Valiance Keep (A, 67-73)", value = "valiancekeep" },
-        { text = "Vengeance Landing (H, 67-73)", value = "vengeance" },
-        { text = "Warsong Hold (H, 67-73)", value = "warsong" },
-        { text = "Agmar's Hammer (H, 69-75)", value = "agmarshammer" },
-        { text = "Taunka'le Village (H, 70-76)", value = "taunkale" },
-        { text = "Wintergarde Keep (A, 71-77)", value = "wintergarde" },
-        { text = "Amberpine Lodge (A, 72-78)", value = "amberpine" },
-        { text = "Conquest Hold (H, 72-78)", value = "conquesthold" },
-        { text = "Frosthold (A, 77-80)", value = "frosthold" },
+        { text = "New Agamand", suffix = " (H, 67-73)", value = "newagamand" },
+        { text = "Valgarde", suffix = " (A, 67-73)", value = "valgarde" },
+        { text = "Valiance Keep", suffix = " (A, 67-73)", value = "valiancekeep" },
+        { text = "Vengeance Landing", suffix = " (H, 67-73)", value = "vengeance" },
+        { text = "Warsong Hold", suffix = " (H, 67-73)", value = "warsong" },
+        { text = "Agmar's Hammer", suffix = " (H, 69-75)", value = "agmarshammer" },
+        { text = "Taunka'le Village", suffix = " (H, 70-76)", value = "taunkale" },
+        { text = "Wintergarde Keep", suffix = " (A, 71-77)", value = "wintergarde" },
+        { text = "Amberpine Lodge", suffix = " (A, 72-78)", value = "amberpine" },
+        { text = "Conquest Hold", suffix = " (H, 72-78)", value = "conquesthold" },
+        { text = "Frosthold", suffix = " (A, 77-80)", value = "frosthold" },
     },
 }
 

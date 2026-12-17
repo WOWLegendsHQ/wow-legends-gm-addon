@@ -3,6 +3,7 @@
 -- Go: the .go family + .teleport name + appear/summon/recall + lookups.
 
 local addonName, WLGM = ...
+local T, TF = WLGM.T, WLGM.TF
 
 local NUM_ROWS, ROW_H = 17, 22
 local CONTINENTS = { "All", "Eastern Kingdoms", "Kalimdor", "Outland", "Northrend", "Instances" }
@@ -19,7 +20,7 @@ local function destinationsBuilder(parent)
 
     local contBtns, prev = {}, nil
     for _, c in ipairs(CONTINENTS) do
-        local b = WLGM.MakeFlatButton(parent, 116, 18, c, { justify = "CENTER", font = "GameFontNormalSmall" })
+        local b = WLGM.MakeFlatButton(parent, 116, 18, T(c), { justify = "CENTER", font = "GameFontNormalSmall" })
         if prev then b:SetPoint("LEFT", prev, "RIGHT", 4, 0) else b:SetPoint("TOPLEFT", box, "BOTTOMLEFT", 0, -6) end
         b.cont = c; contBtns[c] = b; prev = b
     end
@@ -45,7 +46,7 @@ local function destinationsBuilder(parent)
             GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
             GameTooltip:SetText(self._name, 1, 0.82, 0.30)
             GameTooltip:AddLine(".teleport " .. self._name, 0.27, 0.84, 1)
-            GameTooltip:AddLine("Click to teleport there.", 0.6, 0.6, 0.6)
+            GameTooltip:AddLine(T("Click to teleport there."), 0.6, 0.6, 0.6)
             GameTooltip:Show()
         end)
         r:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -59,7 +60,7 @@ local function destinationsBuilder(parent)
             if d then
                 r._name = d.n
                 r.label:SetText(d.n)
-                r.bucket:SetText(d.m)
+                r.bucket:SetText(T(d.m))
                 r:Show()
             else r._name = nil; r:Hide() end
         end
@@ -83,7 +84,7 @@ local function destinationsBuilder(parent)
             local okT = q == "" or e.n:lower():find(q, 1, true)
             if okC and okT then filtered[#filtered + 1] = e end
         end
-        countFS:SetText(WLGM.colors.muted .. #filtered .. " destinations" .. WLGM.colors.reset)
+        countFS:SetText(WLGM.colors.muted .. TF("%d destinations", #filtered) .. WLGM.colors.reset)
         FauxScrollFrame_OnVerticalScroll(scroll, 0, ROW_H, update)
     end
     box:SetScript("OnTextChanged", function(self) state.query = self:GetText() or ""; apply() end)

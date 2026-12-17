@@ -4,6 +4,7 @@
 -- rows without the per-frame texture churn that tanks FPS during scroll.
 
 local addonName, WLGM = ...
+local T, TF = WLGM.T, WLGM.TF
 
 local ROW_HEIGHT  = 26
 local ROW_SPACING = 4
@@ -36,7 +37,7 @@ end
 -- ─── Section header ────────────────────────────────────────────────────────
 function WLGM.CreateSectionHeader(parent, text)
     local fs = parent:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-    fs:SetText(WLGM.colors.label .. text .. WLGM.colors.reset)
+    fs:SetText(WLGM.colors.label .. T(text) .. WLGM.colors.reset)
     return fs
 end
 
@@ -88,7 +89,7 @@ local function makeFlatEditBox(parent, w, h, placeholder, isNumeric)
     if placeholder then
         local hint = e:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
         hint:SetPoint("LEFT", e, "LEFT", 6, 0)
-        hint:SetText(placeholder)
+        hint:SetText(T(placeholder))
         e.hint = hint
         local function refresh()
             if e:GetText() == "" and not e:HasFocus() then hint:Show() else hint:Hide() end
@@ -104,7 +105,14 @@ WLGM.MakeFlatEditBox = makeFlatEditBox
 
 -- ─── Flat dropdown (choice) ────────────────────────────────────────────────
 -- A themed select control. choices = list of strings or { text, value } tables.
+-- An option table may also carry prefix / suffix (shown, not translated) or
+-- raw = true (text not translated). Bare strings are command words: shown as is.
 -- Reads via frame.GetValue(); set with frame.SetValue(v); frame.SetChoices(list).
+local function optText(opt)
+    if type(opt) ~= "table" then return opt end
+    return (opt.prefix or "") .. (opt.raw and opt.text or T(opt.text)) .. (opt.suffix or "")
+end
+
 local openChoiceMenu, choiceCloser
 local function closeChoiceMenu()
     if openChoiceMenu then openChoiceMenu:Hide() end
@@ -134,7 +142,7 @@ function WLGM.CreateChoice(parent, w, h, choices, placeholder, onSelect)
     local hl = c:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(c); hl:SetTexture(1, 1, 1, 0.12)
     local txt = c:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     txt:SetPoint("LEFT", c, "LEFT", 6, 0); txt:SetPoint("RIGHT", c, "RIGHT", -14, 0); txt:SetJustifyH("LEFT")
-    txt:SetText(placeholder or "select"); txt:SetTextColor(0.6, 0.7, 0.85); c.text = txt
+    txt:SetText(T(placeholder or "select")); txt:SetTextColor(0.6, 0.7, 0.85); c.text = txt
     local arrow = c:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     arrow:SetPoint("RIGHT", c, "RIGHT", -5, 0); arrow:SetText("v"); arrow:SetTextColor(0.6, 0.7, 0.85)
 
@@ -144,11 +152,11 @@ function WLGM.CreateChoice(parent, w, h, choices, placeholder, onSelect)
     function c.SetValue(v)
         c.value = v
         if v == nil or v == "" then
-            txt:SetText(placeholder or "select"); txt:SetTextColor(0.6, 0.7, 0.85)
+            txt:SetText(T(placeholder or "select")); txt:SetTextColor(0.6, 0.7, 0.85)
         else
             local disp = v
             for _, opt in ipairs(c.choices) do
-                if type(opt) == "table" then if opt.value == v then disp = opt.text; break end
+                if type(opt) == "table" then if opt.value == v then disp = optText(opt); break end
                 elseif opt == v then disp = v; break end
             end
             txt:SetText(disp); txt:SetTextColor(1, 1, 1)
@@ -168,7 +176,7 @@ function WLGM.CreateChoice(parent, w, h, choices, placeholder, onSelect)
         for _, b in ipairs(menu._btns) do b:Hide() end
         local maxw, y = w, -4
         for i, opt in ipairs(c.choices) do
-            local text = type(opt) == "table" and opt.text or opt
+            local text = optText(opt)
             local val  = type(opt) == "table" and opt.value or opt
             local b = menu._btns[i]
             if not b then b = WLGM.MakeFlatButton(menu, w - 8, 18, "", { padLeft = 6 }); menu._btns[i] = b end
@@ -220,7 +228,7 @@ function WLGM.CreateCommandRow(parent, def)
     pip:SetTexture(tcol[1], tcol[2], tcol[3], 0.95)
 
     -- Label button. WL-only commands wear a gold star and gold text.
-    local labelText = def.label or def.id or "?"
+    local labelText = T(def.label or def.id or "?")
     if def.wl then labelText = WLGM.colors.legend .. "* " .. WLGM.colors.reset .. WLGM.colors.brand .. labelText .. WLGM.colors.reset end
     local btn = WLGM.MakeFlatButton(row, LABEL_WIDTH, ROW_HEIGHT - 2, labelText, { danger = def.danger and not def.wl })
     btn:SetPoint("LEFT", pip, "RIGHT", 4, 0)
@@ -270,7 +278,7 @@ function WLGM.CreateCommandRow(parent, def)
 
     execute = function()
         local line, err = WLGM.BuildLine(def, gatherValues())
-        if not line then WLGM.Warn(err or "invalid args"); return end
+        if not line then WLGM.Warn(err or T("invalid args")); return end
         if def.send == "bot" then
             local scope = (def.getScope and def.getScope()) or def.botScope or "party"
             WLGM.RunBotOrder(line, { scope = scope })
@@ -291,19 +299,19 @@ function WLGM.CreateCommandRow(parent, def)
 
     btn:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-        local title = (def.wl and (WLGM.colors.legend .. "* ") or "") .. (def.label or def.id or "")
+        local title = (def.wl and (WLGM.colors.legend .. "* ") or "") .. T(def.label or def.id or "")
         GameTooltip:SetText(title, 1, 0.82, 0.30)
         GameTooltip:AddLine(WLGM.PreviewLine(def, gatherValues()), 0.27, 0.84, 1, true)
-        if def.tooltip then GameTooltip:AddLine(def.tooltip, 1, 1, 1, true) end
+        if def.tooltip then GameTooltip:AddLine(def.tooltipDone and def.tooltip or T(def.tooltip), 1, 1, 1, true) end
         GameTooltip:AddLine(" ")
         if def.send == "bot" then
-            GameTooltip:AddLine("Bot order - sent to your bots (party) or the targeted bot (whisper).", 0.90, 0.80, 0.50, true)
+            GameTooltip:AddLine(T("Bot order - sent to your bots (party) or the targeted bot (whisper)."), 0.90, 0.80, 0.50, true)
         else
-            GameTooltip:AddLine("Requires: " .. WLGM.TierTag(def.level), 0.7, 0.7, 0.7)
+            GameTooltip:AddLine(TF("Requires: %s", WLGM.TierTag(def.level)), 0.7, 0.7, 0.7)
         end
-        if def.wl then GameTooltip:AddLine("WoW Legends exclusive command", 1, 0.50, 0.0) end
-        if def.danger then GameTooltip:AddLine("Asks for confirmation before sending.", 1, 0.45, 0.45) end
-        GameTooltip:AddLine("Left-click run  /  Shift-click edit in chat  /  Right-click pin", 0.5, 0.5, 0.5)
+        if def.wl then GameTooltip:AddLine(T("WoW Legends exclusive command"), 1, 0.50, 0.0) end
+        if def.danger then GameTooltip:AddLine(T("Asks for confirmation before sending."), 1, 0.45, 0.45) end
+        GameTooltip:AddLine(T("Left-click run  /  Shift-click edit in chat  /  Right-click pin"), 0.5, 0.5, 0.5)
         GameTooltip:Show()
     end)
     btn:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -376,6 +384,22 @@ function WLGM.BuildScrollRows(parent, rows, opts)
     return scroll, child
 end
 
+-- Intro paragraph + one list of rows, without a scroll. Returns a tab builder.
+-- The text needs a fixed width: with two anchors the 3.3.5a client cuts it off
+-- after one line instead of wrapping it.
+function WLGM.InfoSection(info, rows, opts)
+    return function(parent)
+        local fs = parent:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        fs:SetPoint("TOPLEFT", parent, "TOPLEFT", 8, -8)
+        fs:SetWidth(750)
+        fs:SetJustifyH("LEFT")
+        fs:SetText(WLGM.colors.muted .. T(info) .. WLGM.colors.reset)
+        local lo = opts or {}
+        lo.yTop = 8 + fs:GetStringHeight() + 14
+        WLGM.LayoutRows(parent, rows, lo)
+    end
+end
+
 -- Stacked sections (each an optional title + auto-column rows) plus an optional
 -- intro paragraph, all in one vertical scroll. Replaces the old side-by-side
 -- "second section in a right-hand column" layout, which overflowed for rows
@@ -389,7 +413,7 @@ function WLGM.BuildScrollSections(parent, sections, info)
         local fs = child:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
         fs:SetPoint("TOPLEFT", child, "TOPLEFT", 8, -top)
         fs:SetWidth(724); fs:SetJustifyH("LEFT")
-        fs:SetText(WLGM.colors.muted .. info .. WLGM.colors.reset)
+        fs:SetText(WLGM.colors.muted .. T(info) .. WLGM.colors.reset)
         top = top + fs:GetStringHeight() + 12
     end
     for _, sec in ipairs(sections) do
@@ -439,9 +463,9 @@ function WLGM.BuildSubTabs(parent, subTabsDef, dbKey)
     local sizer = strip:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     local prev
     for i, def in ipairs(subTabsDef) do
-        sizer:SetText(def.label)
+        sizer:SetText(T(def.label))
         local w = math.max(54, math.ceil(sizer:GetStringWidth()) + 18)
-        local btn = WLGM.MakeFlatButton(strip, w, 20, def.label, { justify = "CENTER", padLeft = 4 })
+        local btn = WLGM.MakeFlatButton(strip, w, 20, T(def.label), { justify = "CENTER", padLeft = 4 })
         if prev then btn:SetPoint("LEFT", prev, "RIGHT", 4, 0)
         else btn:SetPoint("LEFT", strip, "LEFT", 0, 0) end
         prev = btn

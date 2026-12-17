@@ -4,6 +4,7 @@
 -- instant Gear · World PvP · Faction Battlefronts. Authored from GM_COMMANDS.md.
 
 local addonName, WLGM = ...
+local T, TF = WLGM.T, WLGM.TF
 
 local CLASSES = "warrior  paladin  hunter  rogue  priest  dk  shaman  mage  warlock  druid"
 local RACES = {
@@ -39,21 +40,10 @@ local ZONES = {
 
 -- Zone dropdown options: text "N Name", value "N" (1-based index).
 local ZONE_CHOICES = {}
-for i, z in ipairs(ZONES) do ZONE_CHOICES[i] = { text = i .. "  " .. z[1], value = tostring(i) } end
+for i, z in ipairs(ZONES) do ZONE_CHOICES[i] = { prefix = i .. "  ", text = z[1], value = tostring(i) } end
 
 -- intro paragraph + a list of command rows.
-local function section(info, rows, opts)
-    return function(parent)
-        local fs = parent:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-        fs:SetPoint("TOPLEFT", parent, "TOPLEFT", 8, -8)
-        fs:SetPoint("TOPRIGHT", parent, "TOPRIGHT", -8, -8)
-        fs:SetJustifyH("LEFT")
-        fs:SetText(WLGM.colors.muted .. info .. WLGM.colors.reset)
-        local lo = opts or {}
-        lo.yTop = 8 + fs:GetStringHeight() + 14
-        WLGM.LayoutRows(parent, rows, lo)
-    end
-end
+local section = WLGM.InfoSection
 
 -- ─── Companion (faction-aware create tooltip) ──────────────────────────────
 local function companionBuilder(parent)
@@ -66,9 +56,9 @@ local function companionBuilder(parent)
           tooltip="Show your companion (name, race, class), or how to create one if you have none yet." },
         { id="comp_create", label="Create companion", format=".companion create %s %s %s", level=0, wl=true, group="Legends",
           args={ {key="race",placeholder="race",choices=raceChoices,width=110}, {key="class",placeholder="class",choices=CLASS_LIST,width=100}, {key="name",placeholder="name",width=120} },
-          tooltip="Claim your ONE permanent battle companion - a bot that fights at your side, chats, and remembers you.\n"
-              .. "Your faction (" .. faction .. ") races: " .. raceList .. "\nClasses: " .. CLASSES
-              .. "\nName: 2-12 letters, unique.   e.g.  .companion create orc warrior Grommash" },
+          tooltipDone=true,
+          tooltip=TF("Claim your ONE permanent battle companion - a bot that fights at your side, chats, and remembers you.\nYour faction (%s) races: %s\nClasses: %s\nName: 2-12 letters, unique.   e.g.  .companion create orc warrior Grommash",
+              T(faction), raceList, CLASSES) },
         { id="comp_summon", label="Summon companion", format=".companion summon", level=0, wl=true, group="Legends",
           tooltip="Recall your companion to your side (auto-joins your group and fights with you)." },
         { id="comp_dismiss", label="Dismiss companion", format=".companion dismiss", level=0, wl=true, group="Legends",
@@ -153,10 +143,10 @@ local WorldPvP = {
 local function battlefrontBuilder(parent)
     local info = parent:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     info:SetPoint("TOPLEFT", parent, "TOPLEFT", 8, -8)
-    info:SetPoint("TOPRIGHT", parent, "TOPRIGHT", -8, -8)
+    info:SetWidth(750)
     info:SetJustifyH("LEFT")
-    info:SetText(WLGM.colors.muted .. "Faction Battlefronts - a contested capture point where players and bots wage a tug-of-war over a war banner. "
-        .. "Auto-spawns on a timer when enabled, or start one manually here." .. WLGM.colors.reset)
+    info:SetText(WLGM.colors.muted .. T("Faction Battlefronts - a contested capture point where players and bots wage a tug-of-war over a war banner. "
+        .. "Auto-spawns on a timer when enabled, or start one manually here.") .. WLGM.colors.reset)
 
     local rows = {
         { id="wle_start", label="Start battlefront", format=".wlevent start %s", level=2, wl=true, group="Legends",
@@ -182,17 +172,17 @@ local function battlefrontBuilder(parent)
 
     local function tp()
         local i = tonumber(dd.GetValue())
-        if not i or not ZONES[i] then WLGM.Warn("pick a zone from the list first."); return end
+        if not i or not ZONES[i] then WLGM.Warn(T("pick a zone from the list first.")); return end
         WLGM.RunCommand(ZONES[i][2])
     end
 
-    local goBtn = WLGM.MakeFlatButton(parent, 90, 22, "Teleport", { justify = "CENTER" })
+    local goBtn = WLGM.MakeFlatButton(parent, 90, 22, T("Teleport"), { justify = "CENTER" })
     goBtn:SetPoint("LEFT", dd, "RIGHT", 8, 0)
     goBtn:SetScript("OnClick", tp)
 
     local hint = parent:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     hint:SetPoint("LEFT", goBtn, "RIGHT", 12, 0)
-    hint:SetText("Jumps you to the selected zone's battlefront spot.")
+    hint:SetText(T("Jumps you to the selected zone's battlefront spot."))
 end
 
 WLGM.RegisterTab({

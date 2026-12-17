@@ -12,8 +12,8 @@ WLGM.RegisterTab({
         top:SetHeight(24)
         local hint = top:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
         hint:SetPoint("LEFT", top, "LEFT", 4, 0)
-        hint:SetText(WLGM.colors.muted .. "Click a line to re-run it." .. WLGM.colors.reset)
-        local clear = WLGM.MakeFlatButton(top, 110, 20, "Clear history", { justify = "CENTER" })
+        hint:SetText(WLGM.colors.muted .. WLGM.T("Click a line to re-run it.") .. WLGM.colors.reset)
+        local clear = WLGM.MakeFlatButton(top, 110, 20, WLGM.T("Clear history"), { justify = "CENTER" })
         clear:SetPoint("RIGHT", top, "RIGHT", 0, 0)
         clear:SetScript("OnClick", function() WLGM.ClearHistory() end)
 
@@ -24,7 +24,7 @@ WLGM.RegisterTab({
 
         local empty = content:CreateFontString(nil, "OVERLAY", "GameFontDisable")
         empty:SetPoint("TOP", content, "TOP", 0, -40)
-        empty:SetText("No commands sent yet this session.")
+        empty:SetText(WLGM.T("No commands sent yet this session."))
 
         local function reRun(line)
             line = WLGM.Trim(line)

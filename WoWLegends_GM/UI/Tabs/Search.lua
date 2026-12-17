@@ -3,6 +3,7 @@
 -- list, text filter, per-tier toggles, and a WoW Legends-only toggle.
 
 local addonName, WLGM = ...
+local T, TF = WLGM.T, WLGM.TF
 
 local NUM_ROWS = 18
 local ROW_H    = 22
@@ -23,7 +24,7 @@ WLGM.RegisterTab({
         local box = WLGM.MakeFlatEditBox(parent, 220, 22, "Filter by name, group or description...")
         box:SetPoint("TOPLEFT", parent, "TOPLEFT", 8, -8)
 
-        local wlBtn = WLGM.MakeFlatButton(parent, 90, 22, "* WL only", { justify = "CENTER" })
+        local wlBtn = WLGM.MakeFlatButton(parent, 90, 22, "* " .. T("WL only"), { justify = "CENTER" })
         wlBtn:SetPoint("LEFT", box, "RIGHT", 10, 0)
 
         local countFS = parent:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -35,8 +36,8 @@ WLGM.RegisterTab({
         local prev
         for i = 0, 5 do
             local t = WLGM.tiers[i]
-            local tb = WLGM.MakeFlatButton(parent, 96, 18, t.name, { justify = "CENTER", font = "GameFontNormalSmall" })
-            tb.label:SetText(t.color .. t.name .. WLGM.colors.reset)
+            local tb = WLGM.MakeFlatButton(parent, 96, 18, T(t.name), { justify = "CENTER", font = "GameFontNormalSmall" })
+            tb.label:SetText(t.color .. T(t.name) .. WLGM.colors.reset)
             if prev then tb:SetPoint("LEFT", prev, "RIGHT", 4, 0)
             else tb:SetPoint("TOPLEFT", box, "BOTTOMLEFT", 0, -6) end
             tb:SetID(i)
@@ -93,14 +94,14 @@ WLGM.RegisterTab({
                 if d.d ~= "" then GameTooltip:AddLine(d.d, 1, 1, 1, true) end
                 GameTooltip:AddLine(" ")
                 if isSpoken(d) then
-                    GameTooltip:AddLine("Plain speech: say or whisper these words in chat, no $. Nothing to click.", 0.9, 0.8, 0.5, true)
+                    GameTooltip:AddLine(T("Plain speech: say or whisper these words in chat, no $. Nothing to click."), 0.9, 0.8, 0.5, true)
                 elseif isBot(d) then
-                    GameTooltip:AddLine("Bot order ($). Click to edit in chat, Shift-click to send to party.", 0.9, 0.8, 0.5, true)
+                    GameTooltip:AddLine(T("Bot order ($). Click to edit in chat, Shift-click to send to party."), 0.9, 0.8, 0.5, true)
                 else
-                    GameTooltip:AddLine("Requires: " .. WLGM.TierTag(d.l), 0.7, 0.7, 0.7)
-                    GameTooltip:AddLine("Click to edit in chat, Shift-click to run.", 0.6, 0.6, 0.6, true)
+                    GameTooltip:AddLine(TF("Requires: %s", WLGM.TierTag(d.l)), 0.7, 0.7, 0.7)
+                    GameTooltip:AddLine(T("Click to edit in chat, Shift-click to run."), 0.6, 0.6, 0.6, true)
                 end
-                if d.w == 1 then GameTooltip:AddLine("WoW Legends exclusive", 1, 0.50, 0) end
+                if d.w == 1 then GameTooltip:AddLine(T("WoW Legends exclusive"), 1, 0.50, 0) end
                 GameTooltip:Show()
             end)
             r:SetScript("OnLeave", function() GameTooltip:Hide() end)

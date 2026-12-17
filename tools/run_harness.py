@@ -6,9 +6,10 @@ every command def), dry-runs BuildLine on each command, and fuzz-clicks every
 control. Prints PASS/FAIL. Catches runtime errors a syntax check can't.
 
     pip install lupa
-    python tools/run_harness.py
+    python tools/run_harness.py            # English client
+    python tools/run_harness.py deDE       # as a German client
 """
-import os
+import os, sys
 from lupa import LuaRuntime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -16,6 +17,7 @@ BASE = os.path.abspath(os.path.join(HERE, "..", "WoWLegends_GM")).replace("\\", 
 
 lua = LuaRuntime(unpack_returned_tuples=True)
 lua.globals().BASE = BASE
+lua.globals().LOCALE = sys.argv[1] if len(sys.argv) > 1 else "enUS"
 lua.execute(open(os.path.join(HERE, "harness.lua"), "r", encoding="utf-8").read())
 R = lua.globals().RESULT
 
@@ -33,6 +35,7 @@ def tolist(t):
     return out
 
 
+print("language        :", R["locale"])
 print("tabs registered :", R["tabs"])
 print("catalog entries :", R["catalog"])
 print("teleports       :", R["teleports"])

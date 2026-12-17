@@ -87,6 +87,8 @@ for _, n in ipairs({ "GameFontNormal", "GameFontNormalSmall", "GameFontNormalLar
     _G[n] = {}
 end
 
+GetLocale = function() return LOCALE or "enUS" end
+ReloadUI = function() end
 GetTime = function() return 0 end
 GetAddOnMetadata = function(_, key) return key == "Version" and "0.1.0" or "x" end
 SendChatMessage = function() end
@@ -115,15 +117,18 @@ UIDropDownMenu_SetText = function() end
 UIDropDownMenu_SetSelectedValue = function() end
 
 -- ─── Load addon in TOC order ────────────────────────────────────────────────
-local files = {
-    "Core/Init.lua", "Core/Util.lua", "Core/SavedVars.lua", "Core/CommandRunner.lua",
-    "Data/Catalog.lua", "Data/CatalogLocal.lua", "Data/Teleports.lua",
-    "UI/ConfirmDialog.lua", "UI/Widgets.lua", "UI/MainFrame.lua",
-    "UI/Tabs/Legends.lua", "UI/Tabs/World.lua", "UI/Tabs/General.lua", "UI/Tabs/Player.lua", "UI/Tabs/Items.lua",
-    "UI/Tabs/NPC.lua", "UI/Tabs/Object.lua", "UI/Tabs/Teleport.lua", "UI/Tabs/Quest.lua",
-    "UI/Tabs/Server.lua", "UI/Tabs/Moderation.lua", "UI/Tabs/Bots.lua", "UI/Tabs/DungeonClear.lua",
-    "UI/Tabs/Search.lua", "UI/Tabs/Favorites.lua", "UI/Tabs/History.lua", "UI/ToggleButton.lua",
-}
+-- The list comes from the TOC itself. Language files that do not exist are
+-- skipped, as in the game.
+local files = {}
+for raw in io.lines(BASE .. "/WoWLegends_GM.toc") do
+    local line = raw:gsub("[\r\n]+$", "")
+    if line:match("%.lua$") and not line:match("^#") then
+        local rel = line:gsub("\\", "/")
+        local fh = io.open(BASE .. "/" .. rel, "r")
+        if fh then fh:close() end
+        if fh or not rel:match("^Locales/") then files[#files + 1] = rel end
+    end
+end
 
 local WLGM = {}
 for _, rel in ipairs(files) do
@@ -156,11 +161,44 @@ end
 if WLGM.LayoutRows then
     for _, rpc in ipairs({ 2, 3 }) do
         local fake = {}
-        for i = 1, rpc * 2 do fake[i] = { id = "t" .. i, label = "t", format = ".x", group = "g" } end
+        for i = 1, rpc * 2 do fake[i] = { id = "t" .. i, label = "NPC", format = ".x", group = "g" } end
         local h = WLGM.LayoutRows(newFrame(), fake, { yTop = 8, rowsPerColumn = rpc, columnWidth = 372 })
         if not h or h < 70 then
             table.insert(ERRORS, "LayoutRows height collapse: " .. (rpc * 2) .. " rows / " .. rpc .. "-col returned " .. tostring(h))
         end
+    end
+end
+
+-- ─── Collect every text that goes through WLGM.T() (tools/gen_locale.py) ─────
+-- TEXTS = { { tab id, text }, ... } in the order of the screen.
+TEXTS = {}
+if COLLECT then
+    local ctx = "shared"
+    local seen = {}
+    WLGM._CollectTexts(function(text)
+        if not seen[text] then seen[text] = true; TEXTS[#TEXTS + 1] = { ctx, text } end
+    end)
+    for _, tab in ipairs(WLGM.tabs) do WLGM.T(tab.label) end
+    for _, tab in ipairs(WLGM.tabs) do
+        local build = tab.builder
+        tab.builder = function(...) ctx = tab.id; local ok, err = pcall(build, ...); ctx = "shared"; if not ok then error(err, 0) end end
+    end
+    local row = WLGM.CreateCommandRow
+    WLGM.CreateCommandRow = function(parent, def)
+        WLGM.T(def.label or def.id)
+        for _, a in ipairs(def.args or {}) do
+            WLGM.T(a.placeholder or a.key)
+            if type(a.choices) == "table" then
+                for _, c in ipairs(a.choices) do if type(c) == "table" and not c.raw then WLGM.T(c.text) end end
+            end
+        end
+        if not def.tooltipDone then WLGM.T(def.tooltip) end
+        return row(parent, def)
+    end
+    local choice = WLGM.CreateChoice
+    WLGM.CreateChoice = function(parent, w, h, choices, ...)
+        for _, c in ipairs(choices or {}) do if type(c) == "table" and not c.raw then WLGM.T(c.text) end end
+        return choice(parent, w, h, choices, ...)
     end
 end
 
@@ -189,13 +227,26 @@ for i = 1, n do
     end
 end
 
+-- Hover over everything once (tooltips).
+for i = 1, n do
+    local f = FRAMES[i]
+    local fn = f._scripts and f._scripts.OnEnter
+    if fn then
+        local ok, err = pcall(fn, f)
+        if not ok then table.insert(CLICK_ERRORS, "OnEnter: " .. tostring(err)) end
+    end
+end
+
 -- ─── Report ─────────────────────────────────────────────────────────────────
 RESULT = {
     tabs = WLGM.tabs and #WLGM.tabs or 0,
     catalog = WLGM.Catalog and #WLGM.Catalog or 0,
     teleports = WLGM.Teleports and #WLGM.Teleports or 0,
+    locale = WLGM.locale,
     errors = ERRORS,
     fmt_errors = FMT_ERRORS,
     click_errors = CLICK_ERRORS,
     chat = MSGS,
 }
+
+WLGM_TEST = WLGM
