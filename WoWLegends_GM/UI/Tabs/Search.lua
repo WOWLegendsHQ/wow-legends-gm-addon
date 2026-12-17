@@ -147,7 +147,7 @@ WLGM.RegisterTab({
             FauxScrollFrame_OnVerticalScroll(scroll, 0, ROW_H, updateList)
         end
 
-        box:SetScript("OnTextChanged", function(self) state.query = self:GetText() or ""; applyFilter() end)
+        box:HookScript("OnTextChanged", function(self) state.query = self:GetText() or ""; applyFilter() end)
         box:SetScript("OnEscapePressed", function(self) self:SetText(""); self:ClearFocus() end)
         local function refreshWlBtn()
             wlBtn.bg:SetTexture(state.wlOnly and 0.50 or 0.13, state.wlOnly and 0.30 or 0.15, state.wlOnly and 0.0 or 0.19, 0.95)

@@ -29,7 +29,7 @@ WLGM.AddLocale("deDE", "Deutsch", {
 ["Console"] = "Konsole",
 ["Bot order ($)"] = "Bot-Befehl ($)",
 ["WoW Legends exclusive"] = "Nur bei WoW Legends",
-["Language: auto"] = "Sprache: automatisch",
+["Language: auto"] = "Sprache: auto",
 ["missing: %s"] = "fehlt: %s",
 ["pick a zone from the list first."] = "wähle zuerst eine Zone aus der Liste.",
 ["Shadowfang Keep"] = "Burg Schattenfang",

@@ -87,7 +87,7 @@ local function destinationsBuilder(parent)
         countFS:SetText(WLGM.colors.muted .. TF("%d destinations", #filtered) .. WLGM.colors.reset)
         FauxScrollFrame_OnVerticalScroll(scroll, 0, ROW_H, update)
     end
-    box:SetScript("OnTextChanged", function(self) state.query = self:GetText() or ""; apply() end)
+    box:HookScript("OnTextChanged", function(self) state.query = self:GetText() or ""; apply() end)
     box:SetScript("OnEscapePressed", function(self) self:SetText(""); self:ClearFocus() end)
     local function refreshCont()
         for c, b in pairs(contBtns) do
