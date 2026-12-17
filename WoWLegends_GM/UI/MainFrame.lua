@@ -191,6 +191,8 @@ local function createMainFrame()
 end
 
 WLGM.AddLogin(function()
+    -- Read first: building the window hides it, and OnHide saves shown = false.
+    local wasShown = WLGM.db and WLGM.db.frame and WLGM.db.frame.shown
     -- Not earlier: the language is only known once the saved settings are loaded.
     if not WoWLegendsGM_MainFrame then
         local ok, err = pcall(createMainFrame)
@@ -208,6 +210,6 @@ WLGM.AddLogin(function()
     lang.SetChoices(opts)
     lang.SetValue(WLGM.db.language)
     buildAllTabs()
-    if WLGM.db and WLGM.db.frame and WLGM.db.frame.shown then WoWLegendsGM_MainFrame:Show() end
+    if wasShown then WoWLegendsGM_MainFrame:Show() end
 end)
 

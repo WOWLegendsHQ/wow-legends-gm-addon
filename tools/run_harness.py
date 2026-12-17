@@ -15,13 +15,6 @@ from lupa import LuaRuntime
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.abspath(os.path.join(HERE, "..", "WoWLegends_GM")).replace("\\", "/")
 
-lua = LuaRuntime(unpack_returned_tuples=True)
-lua.globals().BASE = BASE
-lua.globals().LOCALE = sys.argv[1] if len(sys.argv) > 1 else "enUS"
-lua.execute(open(os.path.join(HERE, "harness.lua"), "r", encoding="utf-8").read())
-R = lua.globals().RESULT
-
-
 def tolist(t):
     out = []
     if t is None:
@@ -35,31 +28,41 @@ def tolist(t):
     return out
 
 
-print("language        :", R["locale"])
-print("tabs registered :", R["tabs"])
-print("catalog entries :", R["catalog"])
-print("teleports       :", R["teleports"])
+def run(was_shown):
+    print("\n######## window %s before the reload ########" % ("open" if was_shown else "closed"))
+    lua = LuaRuntime(unpack_returned_tuples=True)
+    lua.globals().BASE = BASE
+    lua.globals().WAS_SHOWN = was_shown
+    lua.globals().LOCALE = sys.argv[1] if len(sys.argv) > 1 else "enUS"
+    lua.execute(open(os.path.join(HERE, "harness.lua"), "r", encoding="utf-8").read())
+    R = lua.globals().RESULT
+    print("language        :", R["locale"])
+    print("tabs registered :", R["tabs"])
+    print("catalog entries :", R["catalog"])
+    print("teleports       :", R["teleports"])
 
-errors = tolist(R["errors"])
-fmt = tolist(R["fmt_errors"])
-clicks = tolist(R["click_errors"])
-chat = tolist(R["chat"])
+    errors = tolist(R["errors"])
+    fmt = tolist(R["fmt_errors"])
+    clicks = tolist(R["click_errors"])
+    chat = tolist(R["chat"])
 
-print("\n=== load/run/event ERRORS (%d) ===" % len(errors))
-for e in errors:
-    print("  " + str(e))
-print("\n=== BuildLine format errors (%d) ===" % len(fmt))
-for e in fmt:
-    print("  " + str(e))
-print("\n=== click-path errors (%d) ===" % len(clicks))
-for e in clicks[:20]:
-    print("  " + str(e))
+    print("\n=== load/run/event ERRORS (%d) ===" % len(errors))
+    for e in errors:
+        print("  " + str(e))
+    print("\n=== BuildLine format errors (%d) ===" % len(fmt))
+    for e in fmt:
+        print("  " + str(e))
+    print("\n=== click-path errors (%d) ===" % len(clicks))
+    for e in clicks[:20]:
+        print("  " + str(e))
 
-bad = [c for c in chat if any(k in str(c) for k in ("error", "ERROR", "MISSING", "Error"))]
-print("\n=== addon chat error lines (%d) ===" % len(bad))
-for c in bad:
-    print("  " + str(c))
+    bad = [c for c in chat if any(k in str(c) for k in ("error", "ERROR", "MISSING", "Error"))]
+    print("\n=== addon chat error lines (%d) ===" % len(bad))
+    for c in bad:
+        print("  " + str(c))
+    return not errors and not fmt and not clicks and not bad
 
-ok = not errors and not fmt and not clicks and not bad
+
+ok = all([run(False), run(True)])
 print("\nRESULT:", "PASS" if ok else "FAIL")
 raise SystemExit(0 if ok else 1)

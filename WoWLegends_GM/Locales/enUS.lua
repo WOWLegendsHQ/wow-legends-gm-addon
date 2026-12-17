@@ -42,6 +42,7 @@ WLGM.AddLocale("enUS", "English", {
 ["Arms (PvP)"] = "Arms (PvP)",
 ["Fury (PvP)"] = "Fury (PvP)",
 ["Protection (PvP)"] = "Protection (PvP)",
+["Target:"] = "Target:",
 ["Requires: %s"] = "Requires: %s",
 ["Left-click run  /  Shift-click edit in chat  /  Right-click pin"] =
  "Left-click run  /  Shift-click edit in chat  /  Right-click pin",
@@ -65,7 +66,6 @@ WLGM.AddLocale("enUS", "English", {
 ["unpinned %s"] = "unpinned %s",
 ["pinned %s to Favorites"] = "pinned %s to Favorites",
 ["Reload the interface now to change the language?"] = "Reload the interface now to change the language?",
-["Target:"] = "Target:",
 ["No target"] = "No target",
 ["target one of your bots first."] = "target one of your bots first.",
 ["spec '%s' -> %s (autogear follows)"] = "spec '%s' -> %s (autogear follows)",

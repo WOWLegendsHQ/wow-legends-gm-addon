@@ -10,7 +10,7 @@ local FrameMT
 local methods = {}
 
 local function newFrame()
-    local f = { _scripts = {}, _events = {} }
+    local f = { _scripts = {}, _events = {}, _shown = true }   -- new frames are shown, as in the game
     table.insert(FRAMES, f)
     return setmetatable(f, FrameMT)
 end
@@ -31,7 +31,15 @@ function methods.GetVerticalScrollRange() return 0 end
 function methods.HasFocus() return false end
 function methods.GetID(self) return self._id or 1 end
 function methods.SetID(self, n) self._id = n; return self end
-function methods.IsShown() return false end
+function methods.IsShown(self) return self._shown end
+function methods.Show(self)
+    if not self._shown then self._shown = true; if self._scripts.OnShow then self._scripts.OnShow(self) end end
+    return self
+end
+function methods.Hide(self)
+    if self._shown then self._shown = false; if self._scripts.OnHide then self._scripts.OnHide(self) end end
+    return self
+end
 function methods.GetObjectType() return "Frame" end
 function methods.GetName(self) return self._name end
 function methods.CreateFontString() return newFrame() end
@@ -57,7 +65,7 @@ function methods.GetScript(self, name) return self._scripts[name] end
 -- self.data` always truthy.)
 for _, name in ipairs({
     "ClearAllPoints", "ClearFocus", "EnableMouse", "EnableMouseWheel", "EnableKeyboard",
-    "Hide", "Raise", "RegisterForClicks", "RegisterForDrag", "SetAllPoints", "SetAlpha",
+    "Raise", "RegisterForClicks", "RegisterForDrag", "SetAllPoints", "SetAlpha",
     "SetAutoFocus", "SetBackdrop", "SetBackdropBorderColor", "SetBackdropColor",
     "SetClampedToScreen", "SetCursorPosition", "SetDrawLayer", "SetFontObject",
     "SetFontString", "SetFrameLevel", "SetFrameStrata", "SetHeight", "SetHighlightTexture",
@@ -65,7 +73,7 @@ for _, name in ipairs({
     "SetOwner", "SetParent", "SetPoint", "SetScale", "SetScrollChild", "SetSize",
     "SetButtonState", "SetTexCoord", "SetTextColor", "SetTextInsets", "SetTexture",
     "SetToplevel", "SetValue", "SetVertexColor", "SetVerticalScroll", "SetMinMaxValues",
-    "SetWidth", "Show", "StartMoving", "StopMovingOrSizing", "AddLine", "AddMessage",
+    "SetWidth", "StartMoving", "StopMovingOrSizing", "AddLine", "AddMessage",
 }) do
     methods[name] = function(self) return self end
 end
@@ -211,8 +219,19 @@ local function fire(event, arg)
         end
     end
 end
+-- WAS_SHOWN: was the window open when the player logged out or reloaded?
+WoWLegendsGM_DB = { frame = { shown = WAS_SHOWN == true } }
 fire("ADDON_LOADED", "WoWLegends_GM")
 fire("PLAYER_LOGIN")
+
+-- Regression (v0.6.0): the window must come back the way it was left.
+do
+    local want = WAS_SHOWN == true
+    local is, saved = WoWLegendsGM_MainFrame:IsShown(), WoWLegendsGM_DB.frame.shown
+    if is ~= want or saved ~= want then
+        table.insert(ERRORS, string.format("window after login: was %s, now %s, saved %s", tostring(want), tostring(is), tostring(saved)))
+    end
+end
 
 -- Fuzz: invoke every OnClick once (opens dropdowns, runs commands, switches
 -- tabs/sub-tabs) to exercise click paths a build-only pass never reaches.
