@@ -1,6 +1,6 @@
 -- WoWLegends_GM/Data/Catalog.lua
 -- AUTO-GENERATED from wow-legends.eu/commands (do not hand-edit; run tools/gen_catalog.py).
--- Full command reference powering the Search tab. 978 commands.
+-- Full command reference powering the Search tab. 980 commands.
 -- Fields: n=name  l=accessLevel(0-5)  g=group  u=usage  d=description  w=WLonly(0/1)
 -- Access tiers: 0 Player | 1 Moderator | 2 Game Master | 3 Administrator | 4 Console | 5 Bot
 
@@ -177,8 +177,10 @@ WLGM.Catalog = {
   {n="$cast [spell]",l=5,g="bot:spells",u="$cast [spell]",d="Whisper a bot to cast a spell.",w=0},
   {n="$cast [spell] on [Player]",l=5,g="bot:spells",u="$cast [spell] on [Player]",d="Cast a spell on a specified player.",w=0},
   {n="$spells",l=5,g="bot:spells",u="$spells",d="Show bot's spells.",w=0},
-  {n="$ss +[spellid]",l=5,g="bot:spells",u="$ss +[spellid]",d="Add spell to the exclude list.",w=0},
-  {n="$ss -[spellid]",l=5,g="bot:spells",u="$ss -[spellid]",d="Remove spell from the exclude list.",w=0},
+  {n="$ss -[spell link]",l=5,g="bot:spells",u="$ss -[spell link]",d="Remove one spell from the list of spells the bot must not cast. Needs the spell link, not a number.",w=0},
+  {n="$ss <id,id,...>",l=5,g="bot:spells",u="$ss <id,id,...>",d="Set the whole list of spells the bot must not cast. Replaces the old list.",w=0},
+  {n="$ss ?",l=5,g="bot:spells",u="$ss ?",d="Show the list of spells the bot must not cast.",w=0},
+  {n="$ss [spell link]",l=5,g="bot:spells",u="$ss [spell link]",d="Add one spell to the list of spells the bot must not cast. Shift-click the spell to insert the link; a plain number replaces the list.",w=0},
   {n="$ss reset",l=5,g="bot:spells",u="$ss reset",d="Clear the exclude spells list.",w=0},
   {n="$trainer",l=5,g="bot:spells",u="$trainer",d="Show what the bot can learn from selected trainer.",w=0},
   {n="$trainer learn",l=5,g="bot:spells",u="$trainer learn",d="Learn from the selected trainer.",w=0},
