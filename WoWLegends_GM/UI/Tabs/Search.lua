@@ -27,7 +27,7 @@ WLGM.RegisterTab({
         local wlBtn = WLGM.MakeFlatButton(parent, 90, 22, "* " .. T("WL only"), { justify = "CENTER" })
         wlBtn:SetPoint("LEFT", box, "RIGHT", 10, 0)
 
-        local countFS = parent:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        local countFS = parent:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontNormalSmall"))
         countFS:SetPoint("RIGHT", parent, "TOPRIGHT", -28, 0)
         countFS:SetPoint("TOP", box, "TOP", 0, -4)
 
@@ -36,7 +36,7 @@ WLGM.RegisterTab({
         local prev
         for i = 0, 5 do
             local t = WLGM.tiers[i]
-            local tb = WLGM.MakeFlatButton(parent, 96, 18, T(t.name), { justify = "CENTER", font = "GameFontNormalSmall" })
+            local tb = WLGM.MakeFlatButton(parent, 112, 18, T(t.name), { justify = "CENTER", font = "GameFontNormalSmall" })
             tb.label:SetText(t.color .. T(t.name) .. WLGM.colors.reset)
             if prev then tb:SetPoint("LEFT", prev, "RIGHT", 4, 0)
             else tb:SetPoint("TOPLEFT", box, "BOTTOMLEFT", 0, -6) end
@@ -65,13 +65,13 @@ WLGM.RegisterTab({
             local hl = r:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(r); hl:SetTexture(1, 1, 1, 0.10)
             local pip = r:CreateTexture(nil, "ARTWORK"); pip:SetPoint("LEFT", r, "LEFT", 2, 0); pip:SetSize(5, ROW_H - 6)
             r.pip = pip
-            local name = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+            local name = r:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontHighlightSmall"))
             name:SetPoint("LEFT", pip, "RIGHT", 6, 0); name:SetWidth(232); name:SetJustifyH("LEFT")
             r.name = name
-            local grp = r:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+            local grp = r:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontDisableSmall"))
             grp:SetPoint("LEFT", name, "RIGHT", 4, 0); grp:SetWidth(96); grp:SetJustifyH("LEFT")
             r.grp = grp
-            local use = r:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+            local use = r:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontDisableSmall"))
             use:SetPoint("LEFT", grp, "RIGHT", 4, 0); use:SetPoint("RIGHT", r, "RIGHT", -4, 0); use:SetJustifyH("LEFT")
             r.use = use
 
@@ -102,7 +102,7 @@ WLGM.RegisterTab({
                     GameTooltip:AddLine(T("Click to edit in chat, Shift-click to run."), 0.6, 0.6, 0.6, true)
                 end
                 if d.w == 1 then GameTooltip:AddLine(T("WoW Legends exclusive"), 1, 0.50, 0) end
-                GameTooltip:Show()
+                WLGM.ShowTip()
             end)
             r:SetScript("OnLeave", function() GameTooltip:Hide() end)
             return r

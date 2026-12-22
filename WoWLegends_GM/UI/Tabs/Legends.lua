@@ -141,7 +141,7 @@ local WorldPvP = {
 
 -- ─── Battlefronts (GM) + per-zone teleport ─────────────────────────────────
 local function battlefrontBuilder(parent)
-    local info = parent:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    local info = parent:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontNormalSmall"))
     info:SetPoint("TOPLEFT", parent, "TOPLEFT", 8, -8)
     info:SetWidth(750)
     info:SetJustifyH("LEFT")
@@ -150,7 +150,7 @@ local function battlefrontBuilder(parent)
 
     local rows = {
         { id="wle_start", label="Start battlefront", format=".wlevent start %s", level=2, wl=true, group="Legends",
-          args={ {key="zone",placeholder="random zone",optional=true,choices=ZONE_CHOICES,width=150} },
+          args={ {key="zone",placeholder="random zone",optional=true,choices=ZONE_CHOICES,width=200} },
           tooltip="Start a battlefront. Leave the zone unset for a random one, or pick a specific zone." },
         { id="wle_status", label="Battlefront status", format=".wlevent status", level=2, wl=true, group="Legends",
           tooltip="Report the active battlefront: Alliance% / Horde%, time left, and a .go line to the banner." },
@@ -167,7 +167,7 @@ local function battlefrontBuilder(parent)
     tpHdr:SetPoint("TOPLEFT", parent, "TOPLEFT", 8, y)
     y = y - tpHdr:GetHeight() - 6
 
-    local dd = WLGM.CreateChoice(parent, 180, 22, ZONE_CHOICES, "choose zone...")
+    local dd = WLGM.CreateChoice(parent, 210, 22, ZONE_CHOICES, "choose zone...")
     dd:SetPoint("TOPLEFT", parent, "TOPLEFT", 12, y)
 
     local function tp()
@@ -180,7 +180,7 @@ local function battlefrontBuilder(parent)
     goBtn:SetPoint("LEFT", dd, "RIGHT", 8, 0)
     goBtn:SetScript("OnClick", tp)
 
-    local hint = parent:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    local hint = parent:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontDisableSmall"))
     hint:SetPoint("LEFT", goBtn, "RIGHT", 12, 0)
     hint:SetText(T("Jumps you to the selected zone's battlefront spot."))
 end

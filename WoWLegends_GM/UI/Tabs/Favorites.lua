@@ -8,7 +8,7 @@ WLGM.RegisterTab({
     builder = function(parent)
         local scroll, content = WLGM.CreateScrollContent(parent)
 
-        local empty = content:CreateFontString(nil, "OVERLAY", "GameFontDisable")
+        local empty = content:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontDisable"))
         empty:SetPoint("TOP", content, "TOP", 0, -40)
         empty:SetText(WLGM.T("No favorites yet.\nRight-click any command to pin it here."))
         empty:SetJustifyH("CENTER")

@@ -129,7 +129,7 @@ local function createMainFrame()
     header:SetHeight(HEADER_H)
     WLGM.ApplyBackdrop(header, "inset", 0.6, 0.06, 0.09, 0.12)
 
-    local title = header:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    local title = header:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontNormalLarge"))
     title:SetPoint("LEFT", header, "LEFT", 12, 0)
     title:SetText(WLGM.colors.brand .. "WoW Legends" .. WLGM.colors.reset .. " " ..
         WLGM.colors.white .. "GM" .. WLGM.colors.reset ..
@@ -140,7 +140,7 @@ local function createMainFrame()
     close:SetScript("OnClick", function() f:Hide() end)
 
     -- Current-target readout (many commands fall back to UnitName("target")).
-    local targetFS = header:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    local targetFS = header:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontNormal"))
     targetFS:SetPoint("RIGHT", close, "LEFT", -10, 0)
     local function updateTarget()
         local n = UnitName("target")
@@ -172,7 +172,7 @@ local function createMainFrame()
     footer:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 8, 4)
     footer:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -8, 4)
     footer:SetHeight(FOOTER_H)
-    local legend = footer:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    local legend = footer:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontNormalSmall"))
     legend:SetPoint("LEFT", footer, "LEFT", 4, 0)
     local parts = {}
     for i = 0, 5 do table.insert(parts, WLGM.tiers[i].color .. T(WLGM.tiers[i].name) .. WLGM.colors.reset) end

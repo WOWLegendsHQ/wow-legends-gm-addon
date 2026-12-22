@@ -57,7 +57,7 @@ local function createToggleButton()
         GameTooltip:AddLine(T("Click to toggle the GM panel."), 1, 1, 1)
         GameTooltip:AddLine(T("SHIFT-drag to move this button."), 0.7, 0.7, 0.7)
         GameTooltip:AddLine(T("/wlgm reset to recenter everything."), 0.5, 0.5, 0.5)
-        GameTooltip:Show()
+        WLGM.ShowTip()
     end)
     b:SetScript("OnLeave", function() GameTooltip:Hide() end)
 

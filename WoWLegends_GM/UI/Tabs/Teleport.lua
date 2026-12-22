@@ -15,7 +15,7 @@ local function destinationsBuilder(parent)
 
     local box = WLGM.MakeFlatEditBox(parent, 220, 22, "Search destinations...")
     box:SetPoint("TOPLEFT", parent, "TOPLEFT", 8, -8)
-    local countFS = parent:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    local countFS = parent:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontNormalSmall"))
     countFS:SetPoint("LEFT", box, "RIGHT", 12, 0)
 
     local contBtns, prev = {}, nil
@@ -38,7 +38,7 @@ local function destinationsBuilder(parent)
         r:SetPoint("TOPLEFT", list, "TOPLEFT", 0, -(i - 1) * ROW_H)
         r:SetPoint("RIGHT", scroll, "RIGHT", 0, 0)
         r.bg:SetTexture(0, 0, 0, 0)
-        local bucket = r:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+        local bucket = r:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontDisableSmall"))
         bucket:SetPoint("RIGHT", r, "RIGHT", -10, 0); r.bucket = bucket
         r:SetScript("OnClick", function(self) if self._name then WLGM.RunCommand(".teleport " .. self._name) end end)
         r:SetScript("OnEnter", function(self)
@@ -47,7 +47,7 @@ local function destinationsBuilder(parent)
             GameTooltip:SetText(self._name, 1, 0.82, 0.30)
             GameTooltip:AddLine(".teleport " .. self._name, 0.27, 0.84, 1)
             GameTooltip:AddLine(T("Click to teleport there."), 0.6, 0.6, 0.6)
-            GameTooltip:Show()
+            WLGM.ShowTip()
         end)
         r:SetScript("OnLeave", function() GameTooltip:Hide() end)
         rows[i] = r

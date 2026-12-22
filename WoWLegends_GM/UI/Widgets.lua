@@ -36,7 +36,7 @@ end
 
 -- ─── Section header ────────────────────────────────────────────────────────
 function WLGM.CreateSectionHeader(parent, text)
-    local fs = parent:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    local fs = parent:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontNormalLarge"))
     fs:SetText(WLGM.colors.label .. T(text) .. WLGM.colors.reset)
     return fs
 end
@@ -56,7 +56,7 @@ function WLGM.MakeFlatButton(parent, w, h, text, opts)
     hl:SetAllPoints(b)
     hl:SetTexture(1, 1, 1, 0.16)
 
-    local fs = b:CreateFontString(nil, "OVERLAY", opts.font or "GameFontNormalSmall")
+    local fs = b:CreateFontString(nil, "OVERLAY", WLGM.Font(opts.font or "GameFontNormalSmall"))
     fs:SetPoint("LEFT", b, "LEFT", opts.padLeft or 6, 0)
     fs:SetPoint("RIGHT", b, "RIGHT", -4, 0)
     fs:SetJustifyH(opts.justify or "LEFT")
@@ -70,7 +70,7 @@ end
 local function makeFlatEditBox(parent, w, h, placeholder, isNumeric)
     local e = CreateFrame("EditBox", nil, parent)
     e:SetSize(w, h)
-    e:SetFontObject(GameFontHighlightSmall)
+    e:SetFontObject(_G[WLGM.Font("GameFontHighlightSmall")])
     e:SetTextColor(1, 1, 1, 1)
     e:SetTextInsets(6, 6, 0, 0)
     e:SetAutoFocus(false)
@@ -87,7 +87,7 @@ local function makeFlatEditBox(parent, w, h, placeholder, isNumeric)
     bg:SetDrawLayer("BACKGROUND", 1)
 
     if placeholder then
-        local hint = e:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
+        local hint = e:CreateFontString(nil, "ARTWORK", WLGM.Font("GameFontDisableSmall"))
         hint:SetPoint("LEFT", e, "LEFT", 6, 0)
         hint:SetText(T(placeholder))
         e.hint = hint
@@ -140,10 +140,10 @@ function WLGM.CreateChoice(parent, w, h, choices, placeholder, onSelect)
     border:SetPoint("TOPLEFT", c, "TOPLEFT", -1, 1); border:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", 1, -1)
     border:SetTexture(0.25, 0.35, 0.42, 0.7)
     local hl = c:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(c); hl:SetTexture(1, 1, 1, 0.12)
-    local txt = c:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    local txt = c:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontHighlightSmall"))
     txt:SetPoint("LEFT", c, "LEFT", 6, 0); txt:SetPoint("RIGHT", c, "RIGHT", -14, 0); txt:SetJustifyH("LEFT")
     txt:SetText(T(placeholder or "select")); txt:SetTextColor(0.6, 0.7, 0.85); c.text = txt
-    local arrow = c:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    local arrow = c:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontHighlightSmall"))
     arrow:SetPoint("RIGHT", c, "RIGHT", -5, 0); arrow:SetText("v"); arrow:SetTextColor(0.6, 0.7, 0.85)
 
     c.value, c.choices = nil, choices or {}
@@ -159,7 +159,7 @@ function WLGM.CreateChoice(parent, w, h, choices, placeholder, onSelect)
                 if type(opt) == "table" then if opt.value == v then disp = optText(opt); break end
                 elseif opt == v then disp = v; break end
             end
-            txt:SetText(disp); txt:SetTextColor(1, 1, 1)
+            WLGM.SetTextAnyFont(txt, disp, "GameFontHighlightSmall"); txt:SetTextColor(1, 1, 1)
         end
     end
 
@@ -181,7 +181,7 @@ function WLGM.CreateChoice(parent, w, h, choices, placeholder, onSelect)
             local b = menu._btns[i]
             if not b then b = WLGM.MakeFlatButton(menu, w - 8, 18, "", { padLeft = 6 }); menu._btns[i] = b end
             b:ClearAllPoints(); b:SetPoint("TOPLEFT", menu, "TOPLEFT", 4, y)
-            b.label:SetText(text); b._val = val; b:Show()
+            WLGM.SetTextAnyFont(b.label, text, "GameFontNormalSmall"); b._val = val; b:Show()
             b:SetScript("OnClick", function(self)
                 c.SetValue(self._val); closeChoiceMenu()
                 if onSelect then onSelect(self._val) end
@@ -312,7 +312,7 @@ function WLGM.CreateCommandRow(parent, def)
         if def.wl then GameTooltip:AddLine(T("WoW Legends exclusive command"), 1, 0.50, 0.0) end
         if def.danger then GameTooltip:AddLine(T("Asks for confirmation before sending."), 1, 0.45, 0.45) end
         GameTooltip:AddLine(T("Left-click run  /  Shift-click edit in chat  /  Right-click pin"), 0.5, 0.5, 0.5)
-        GameTooltip:Show()
+        WLGM.ShowTip()
     end)
     btn:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
@@ -389,7 +389,7 @@ end
 -- after one line instead of wrapping it.
 function WLGM.InfoSection(info, rows, opts)
     return function(parent)
-        local fs = parent:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        local fs = parent:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontNormalSmall"))
         fs:SetPoint("TOPLEFT", parent, "TOPLEFT", 8, -8)
         fs:SetWidth(750)
         fs:SetJustifyH("LEFT")
@@ -410,7 +410,7 @@ function WLGM.BuildScrollSections(parent, sections, info)
     child:SetWidth(744)
     local top = 8
     if info then
-        local fs = child:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        local fs = child:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontNormalSmall"))
         fs:SetPoint("TOPLEFT", child, "TOPLEFT", 8, -top)
         fs:SetWidth(724); fs:SetJustifyH("LEFT")
         fs:SetText(WLGM.colors.muted .. T(info) .. WLGM.colors.reset)
@@ -460,7 +460,7 @@ function WLGM.BuildSubTabs(parent, subTabsDef, dbKey)
         if dbKey and WLGM.db then WLGM.db.subTabs[dbKey] = idx end
     end
 
-    local sizer = strip:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    local sizer = strip:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontNormalSmall"))
     local prev
     for i, def in ipairs(subTabsDef) do
         sizer:SetText(T(def.label))

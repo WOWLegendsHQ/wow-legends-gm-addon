@@ -193,7 +193,7 @@ local TOWNS = {
 
 local function townRow(region)
     return { id="tr_start_" .. region:lower(), label="Raid: " .. region, format=".townraid start %s", level=2, wl=true, group="World", danger=true,
-      args={ {key="town",placeholder="town",choices=TOWNS[region],width=220} },
+      args={ {key="town",placeholder="town",choices=TOWNS[region],width = 260} },
       tooltip="Raid this town now, without the usual warning. (H) / (A) = the side that holds it; the other side attacks. If the event bots still have to log in, it strikes 90 seconds later.\nRefused while a raid, a fallen town or a capital battle is on. A battlefront at that town ends." }
 end
 

@@ -6,6 +6,7 @@ local MSGS, ERRORS, FMT_ERRORS = {}, {}, {}
 
 -- ─── Frame / region stub ───────────────────────────────────────────────────
 local FRAMES = {}
+FONTS = {}          -- every FontString, with the name of its font object
 local FrameMT
 local methods = {}
 
@@ -42,7 +43,14 @@ function methods.Hide(self)
 end
 function methods.GetObjectType() return "Frame" end
 function methods.GetName(self) return self._name end
-function methods.CreateFontString() return newFrame() end
+function methods.CreateFontString(_, _, _, font)
+    local f = newFrame(); f._font = font
+    FONTS[#FONTS + 1] = f
+    return f
+end
+function methods.SetFontObject(self, o) self._font = o and o._name; return self end
+function methods.GetFont() return "Fonts\\FRIZQT__.TTF", 10, "" end
+function methods.NumLines() return 2 end
 function methods.CreateTexture() return newFrame() end
 function methods.GetFontString(self) self._fs = self._fs or newFrame(); return self._fs end
 function methods.SetFontString(self, fs) self._fs = fs; return self end
@@ -67,7 +75,7 @@ for _, name in ipairs({
     "ClearAllPoints", "ClearFocus", "EnableMouse", "EnableMouseWheel", "EnableKeyboard",
     "Raise", "RegisterForClicks", "RegisterForDrag", "SetAllPoints", "SetAlpha",
     "SetAutoFocus", "SetBackdrop", "SetBackdropBorderColor", "SetBackdropColor",
-    "SetClampedToScreen", "SetCursorPosition", "SetDrawLayer", "SetFontObject",
+    "SetClampedToScreen", "SetCursorPosition", "SetDrawLayer", "SetFont", "CopyFontObject",
     "SetFontString", "SetFrameLevel", "SetFrameStrata", "SetHeight", "SetHighlightTexture",
     "SetJustifyH", "SetJustifyV", "SetMask", "SetMaxLetters", "SetMovable", "SetNormalTexture",
     "SetOwner", "SetParent", "SetPoint", "SetScale", "SetScrollChild", "SetSize",
@@ -92,8 +100,13 @@ YES, NO = "Yes", "No"
 
 for _, n in ipairs({ "GameFontNormal", "GameFontNormalSmall", "GameFontNormalLarge",
     "GameFontHighlight", "GameFontHighlightSmall", "GameFontDisable", "GameFontDisableSmall" }) do
-    _G[n] = {}
+    _G[n] = newFrame(); _G[n]._name = n
 end
+CreateFont = function(name) local f = newFrame(); f._name = name; _G[name] = f; return f end
+GameTooltipTextLeft1, GameTooltipTextLeft2 = newFrame(), newFrame()
+GameTooltipHeaderText, GameTooltipText = newFrame(), newFrame()
+StaticPopup1Text = newFrame()
+StaticPopup_Resize = function() end
 
 GetLocale = function() return LOCALE or "enUS" end
 ReloadUI = function() end
@@ -220,7 +233,8 @@ local function fire(event, arg)
     end
 end
 -- WAS_SHOWN: was the window open when the player logged out or reloaded?
-WoWLegendsGM_DB = { frame = { shown = WAS_SHOWN == true } }
+FONTS = {}   -- not the rows of the LayoutRows test, built before the language is known
+WoWLegendsGM_DB = { frame = { shown = WAS_SHOWN == true }, language = CHOICE }
 fire("ADDON_LOADED", "WoWLegends_GM")
 fire("PLAYER_LOGIN")
 
@@ -253,6 +267,28 @@ for i = 1, n do
     if fn then
         local ok, err = pcall(fn, f)
         if not ok then table.insert(CLICK_ERRORS, "OnEnter: " .. tostring(err)) end
+    end
+end
+
+-- Popups: the font goes on and off without an error.
+for _, d in pairs(StaticPopupDialogs) do
+    local dialog = newFrame(); dialog._name = "StaticPopup1"
+    for _, fn in ipairs({ d.OnShow, d.OnHide }) do
+        local ok, err = pcall(fn, dialog)
+        if not ok then table.insert(CLICK_ERRORS, "popup: " .. tostring(err)) end
+    end
+end
+
+-- Russian on a client without Cyrillic letters: no text may keep the main font.
+-- Everywhere else only "Русский" in the language list may leave it.
+do
+    local swap = WLGM.locale == "ruRU" and GetLocale() ~= "ruRU"
+    for _, f in ipairs(FONTS) do
+        local twin = tostring(f._font):match("^WLGM_") ~= nil
+        local needs = GetLocale() ~= "ruRU" and tostring(f._text):find("[\208\209]") ~= nil
+        if twin ~= (swap or needs) then
+            table.insert(ERRORS, "font " .. tostring(f._font) .. " for: " .. tostring(f._text))
+        end
     end
 end
 

@@ -25,7 +25,7 @@ relative to the repo, so `git clone` + these run anywhere.
 1. Make your changes under `WoWLegends_GM/`.
 2. (If commands/teleports changed) `python tools/gen_catalog.py` / `gen_teleports.py`.
 3. Bump `## Version` in `WoWLegends_GM/WoWLegends_GM.toc`.
-4. `python tools/gen_locale.py`, then translate what is new in `deDE.lua` (`--check -v` lists it).
-5. `python tools/luacheck.py`, `python tools/run_harness.py` and `python tools/run_harness.py deDE` — all must pass.
+4. `python tools/gen_locale.py`, then translate what is new in `deDE.lua`, `esES.lua` and `ruRU.lua` (`--check -v` lists it).
+5. `python tools/luacheck.py`, `python tools/run_harness.py`, the same with `deDE`, `esES`, `esMX`, `ruRU`, and with `enUS ruRU` (English client, Russian chosen) — all must pass.
 6. `python tools/package.py`.
 7. Commit + push, then create a GitHub release for the new tag and attach `WoWLegends_GM.zip`.

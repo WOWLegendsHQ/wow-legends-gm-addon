@@ -137,7 +137,7 @@ local function talkBuilder(parent)
             hdr:SetPoint("TOPLEFT", child, "TOPLEFT", 8, -y)
             y = y + hdr:GetHeight() + 4
         end
-        local fs = child:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        local fs = child:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontHighlightSmall"))
         fs:SetPoint("TOPLEFT", child, "TOPLEFT", 8, -y)
         fs:SetWidth(724)
         fs:SetJustifyH("LEFT")
@@ -197,7 +197,7 @@ local function rolesBuilder(parent)
     local scroll, child = WLGM.CreateScrollContent(parent)
     child:SetWidth(744)
 
-    local info = child:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    local info = child:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontNormalSmall"))
     info:SetPoint("TOPLEFT", child, "TOPLEFT", 8, -8)
     info:SetWidth(724)
     info:SetJustifyH("LEFT")
@@ -208,11 +208,11 @@ local function rolesBuilder(parent)
 
     local y = 8 + info:GetStringHeight() + 14
 
-    local targetFS = child:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    local targetFS = child:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontNormal"))
     targetFS:SetPoint("TOPLEFT", child, "TOPLEFT", 8, -y)
     y = y + 24
 
-    local setLbl = child:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    local setLbl = child:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontNormal"))
     setLbl:SetPoint("TOPLEFT", child, "TOPLEFT", 8, -y - 4)
     setLbl:SetText(WLGM.colors.label .. T("Set spec:") .. WLGM.colors.reset)
 
@@ -282,7 +282,7 @@ local function buildScopeSelector(parent)
     bar:SetPoint("TOPRIGHT", parent, "TOPRIGHT", -4, -4)
     bar:SetHeight(24)
 
-    local lbl = bar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    local lbl = bar:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontNormalSmall"))
     lbl:SetPoint("LEFT", bar, "LEFT", 4, 0)
     lbl:SetText(WLGM.colors.muted .. T("Send $ orders to:") .. WLGM.colors.reset)
 
@@ -304,7 +304,7 @@ local function buildScopeSelector(parent)
     whisBtn:SetScript("OnClick", function() botScope = "whisper"; refresh() end)
     refresh()
 
-    local note = bar:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    local note = bar:CreateFontString(nil, "OVERLAY", WLGM.Font("GameFontDisableSmall"))
     note:SetPoint("LEFT", whisBtn, "RIGHT", 12, 0)
     note:SetText(T("Whisper needs a bot targeted"))
     return bar

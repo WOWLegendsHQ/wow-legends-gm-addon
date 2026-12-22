@@ -8,6 +8,7 @@ control. Prints PASS/FAIL. Catches runtime errors a syntax check can't.
     pip install lupa
     python tools/run_harness.py            # English client
     python tools/run_harness.py deDE       # as a German client
+    python tools/run_harness.py enUS ruRU  # English client, Russian chosen in the addon
 """
 import os, sys
 from lupa import LuaRuntime
@@ -34,6 +35,7 @@ def run(was_shown):
     lua.globals().BASE = BASE
     lua.globals().WAS_SHOWN = was_shown
     lua.globals().LOCALE = sys.argv[1] if len(sys.argv) > 1 else "enUS"
+    if len(sys.argv) > 2: lua.globals().CHOICE = sys.argv[2]
     lua.execute(open(os.path.join(HERE, "harness.lua"), "r", encoding="utf-8").read())
     R = lua.globals().RESULT
     print("language        :", R["locale"])

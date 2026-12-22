@@ -1451,7 +1451,7 @@ WLGM.AddLocale("deDE", "Deutsch", {
 ["reason (opt)"] = "Grund (opt.)",
 ["Disable chat for the account of this character (or your target). Player may be offline.\nmutetime: a timestring like \"1d15h33s\"."] =
  "Sperrt den Chat für den Account dieses Charakters (oder deines Ziels). Der Spieler darf offline sein.\nDauer: eine Zeitangabe wie \"1d15h33s\".",
-["Unmute player"] = "Stummschaltung aufheben",
+["Unmute player"] = "Stumm aufheben",
 ["Restore chat for the account of this character (or your target). May be offline."] =
  "Gibt den Chat für den Account dieses Charakters (oder deines Ziels) wieder frei. Auch offline.",
 ["Mute history"] = "Stumm-Verlauf",
