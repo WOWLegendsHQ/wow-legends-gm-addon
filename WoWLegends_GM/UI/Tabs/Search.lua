@@ -88,6 +88,7 @@ WLGM.RegisterTab({
             end)
             r:SetScript("OnEnter", function(self)
                 local d = self.data; if not d then return end
+                local GameTooltip = WLGM.Tip()
                 GameTooltip:SetOwner(self, "ANCHOR_TOPLEFT")
                 GameTooltip:SetText((isBot(d) and (WLGM.colors.legend) or "") .. d.n, 1, 0.82, 0.30)
                 GameTooltip:AddLine(d.u, 0.27, 0.84, 1, true)
@@ -104,7 +105,7 @@ WLGM.RegisterTab({
                 if d.w == 1 then GameTooltip:AddLine(T("WoW Legends exclusive"), 1, 0.50, 0) end
                 WLGM.ShowTip()
             end)
-            r:SetScript("OnLeave", function() GameTooltip:Hide() end)
+            r:SetScript("OnLeave", function() WLGM.Tip():Hide() end)
             return r
         end
         for i = 1, NUM_ROWS do rows[i] = makeRow(i) end

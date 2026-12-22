@@ -918,7 +918,7 @@ WLGM.AddLocale("ruRU", "Русский", {
 ["Move spawn here"] = "Перенести сюда",
 ["Move the selected (or GUID) creature's spawn point to your coordinates."] =
  "Переносит точку появления выбранного существа (или GUID) на ваше место.",
-["Load spawn"] = "Загрузить существо",
+["Load spawn"] = "Загрузить из БД",
 ["spawnId"] = "spawnId",
 ["Load a creature spawn from the database into the world by its GUID."] =
  "Загружает в мир существо из базы данных по его GUID.",

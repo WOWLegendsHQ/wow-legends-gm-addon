@@ -105,8 +105,10 @@ for i, n in ipairs({ "GameFontNormal", "GameFontNormalSmall", "GameFontNormalLar
     _G[n] = newFrame(); _G[n]._name = n; _G[n]._color = { i / 10, 0.5, 0, 1 }
 end
 CreateFont = function(name) local f = newFrame(); f._name = name; _G[name] = f; return f end
-GameTooltipTextLeft1, GameTooltipTextLeft2 = newFrame(), newFrame()
-GameTooltipHeaderText, GameTooltipText = newFrame(), newFrame()
+-- The interface's own tooltip: Russian on another client must never write to it.
+WLGM_TooltipTextLeft1, WLGM_TooltipTextLeft2 = newFrame(), newFrame()
+TIP_SHOWN = 0
+GameTooltip.Show = function(self) TIP_SHOWN = TIP_SHOWN + 1; return self end
 StaticPopup1Text = newFrame()
 StaticPopup_Resize = function() end
 
@@ -285,6 +287,8 @@ end
 -- Everywhere else only "Русский" in the language list may leave it.
 do
     local swap = WLGM.locale == "ruRU" and GetLocale() ~= "ruRU"
+    if swap and TIP_SHOWN > 0 then table.insert(ERRORS, "Russian text in the shared GameTooltip") end
+    if not swap and TIP_SHOWN == 0 then table.insert(ERRORS, "no tooltip was shown") end
     for _, f in ipairs(FONTS) do
         local twin = tostring(f._font):match("^WLGM_") ~= nil
         local needs = GetLocale() ~= "ruRU" and tostring(f._text):find("[\208\209]") ~= nil

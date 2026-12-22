@@ -298,6 +298,7 @@ function WLGM.CreateCommandRow(parent, def)
     end)
 
     btn:SetScript("OnEnter", function(self)
+        local GameTooltip = WLGM.Tip()
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         local title = (def.wl and (WLGM.colors.legend .. "* ") or "") .. T(def.label or def.id or "")
         GameTooltip:SetText(title, 1, 0.82, 0.30)
@@ -314,7 +315,7 @@ function WLGM.CreateCommandRow(parent, def)
         GameTooltip:AddLine(T("Left-click run  /  Shift-click edit in chat  /  Right-click pin"), 0.5, 0.5, 0.5)
         WLGM.ShowTip()
     end)
-    btn:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    btn:SetScript("OnLeave", function() WLGM.Tip():Hide() end)
 
     return row
 end

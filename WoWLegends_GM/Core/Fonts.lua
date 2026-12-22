@@ -42,31 +42,29 @@ function WLGM.SetTextAnyFont(fs, text, name)
     fs:SetText(text)
 end
 
--- GameTooltip belongs to the whole interface: its lines get the font just before
--- they are shown and lose it as soon as the tooltip is cleared for the next owner.
-local changed, hooked = 0, false
-local function restoreTip()
-    for i = 1, changed do
-        local l = _G["GameTooltipTextLeft" .. i]
-        if l then l:SetFontObject(i == 1 and GameTooltipHeaderText or GameTooltipText) end
-    end
-    changed = 0
+-- Tooltips. GameTooltip belongs to the whole interface and this client does not
+-- give a line its old font back after SetFont, so Russian gets a tooltip of our
+-- own there. Everyone else keeps GameTooltip.
+local ownTip
+function WLGM.Tip()
+    if not swapping() then return GameTooltip end
+    ownTip = ownTip or CreateFrame("GameTooltip", "WLGM_Tooltip", UIParent, "GameTooltipTemplate")
+    return ownTip
 end
 
 function WLGM.ShowTip()
-    if swapping() then
-        if not hooked then hooked = true; GameTooltip:HookScript("OnTooltipCleared", restoreTip) end
-        changed = GameTooltip:NumLines()
-        for i = 1, changed do
-            local l = _G["GameTooltipTextLeft" .. i]
+    local tip = WLGM.Tip()
+    if tip ~= GameTooltip then
+        for i = 1, tip:NumLines() do
+            local l = _G["WLGM_TooltipTextLeft" .. i]
             local _, size, flags = l:GetFont()
             l:SetFont(CHAT_FONT, size, flags)
         end
     end
-    GameTooltip:Show()
+    tip:Show()
 end
 
--- Same for the shared popups: OnShow / OnHide of our two dialogs.
+-- The shared popups: OnShow / OnHide of our two dialogs.
 function WLGM.PopupFont(dialog, which)
     if not swapping() then return end
     local fs = _G[dialog:GetName() .. "Text"]

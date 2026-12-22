@@ -210,7 +210,7 @@ WLGM.AddLocale("esES", "Español", {
 -- ===== Tab: world =====
 ["Most Wanted"] = "Se busca",
 ["Bounties (repack v1.8.0, created and designed by Cazius). Kill the other faction and your price climbs; masked bounty hunters come to collect, a smoke bomb throws them off, hitmen can be bought. On by default: WowLegends.Bounty.Enabled."] =
- "Recompensas (repack v1.8.0, creado y diseñado por Cazius). Mata a la otra facción y subirá tu precio; vendrán a cobrarlo cazadores de recompensas enmascarados, una bomba de humo los despista y se pueden contratar sicarios. Activado por defecto: WowLegends.Bounty.Enabled.",
+ "Recompensas (repack v1.8.0, creado y diseñado por Cazius). Mata a la otra facción y subirá tu precio; vendrán cazadores de recompensas enmascarados, una bomba de humo los despista y se pueden contratar sicarios. Activado por defecto: WowLegends.Bounty.Enabled.",
 ["My bounty"] = "Mi recompensa",
 ["Your own price, wanted level and Bounty Coins."] = "Tu propio precio, tu nivel de búsqueda y tus monedas de recompensa.",
 ["Most wanted"] = "Los más buscados",
@@ -1292,7 +1292,7 @@ WLGM.AddLocale("esES", "Español", {
  "Muestra datos detallados de la instalación del servidor (compilación, rutas, hilos), útiles para informar de errores.",
 ["Lifecycle"] = "Apagar/Iniciar",
 ["Schedule or cancel shutdowns and restarts - every command here stops or interrupts the world. Delays are timestrings like 1h15m30s."] =
- "Programa o cancela apagados y reinicios: todas las órdenes de aquí detienen o interrumpen el mundo. Los tiempos se escriben como 1h15m30s.",
+ "Programa o cancela apagados y reinicios: todas las órdenes de aquí detienen o interrumpen el mundo. Tiempos: 1h15m30s.",
 ["Shutdown"] = "Apagar",
 ["e.g. 1h15m30s"] = "ej. 1h15m30s",
 ["exit code (opt)"] = "código (opc.)",
@@ -1319,7 +1319,7 @@ WLGM.AddLocale("esES", "Español", {
  "Cierra el servidor AL INSTANTE con código de salida 0. Sin espera ni aviso: úsalo con cuidado.",
 ["Reload"] = "Recargar",
 ["Hot-reload DB tables so edits apply without a restart. Curated common tables below; .reload on its own lists them all."] =
- "Recarga tablas de la BD en marcha para aplicar cambios sin reiniciar. Abajo están las más usadas; .reload sin nada más las muestra todas.",
+ "Recarga tablas de la BD en marcha para aplicar cambios sin reiniciar. Abajo, las más usadas; .reload a secas las muestra todas.",
 ["config"] = "config",
 ["Re-read worldserver.conf. Note: many settings only apply at restart; some are ignored or rejected on reload."] =
  "Vuelve a leer worldserver.conf. Ojo: muchos ajustes solo se aplican al reiniciar; algunos se ignoran o rechazan al recargar.",
@@ -1663,7 +1663,7 @@ WLGM.AddLocale("esES", "Español", {
 ["Auto-pick a full talent tree for the level."] = "Elige solo un árbol de talentos completo para el nivel.",
 ["Travel & Guide"] = "Viajes y guía",
 ["Bots can walk you anywhere: spoken phrases like 'take me to booty bay' or 'lead me to an innkeeper' start a guide escort (see Talk & Command). The raw $wl guide <mapId> <x> <y> <z> <zTol> [label] form is internal/advanced - the spoken phrases build it for you."] =
- "Los bots pueden llevarte a cualquier parte: frases en inglés como 'take me to booty bay' o 'lead me to an innkeeper' ponen en marcha un guía (mira Hablar y ordenar). La forma directa $wl guide <mapId> <x> <y> <z> <zTol> [label] es interna y avanzada: las frases la escriben por ti.",
+ "Los bots pueden llevarte a cualquier parte: frases en inglés como 'take me to booty bay' o 'lead me to an innkeeper' ponen en marcha un guía (mira Hablar y ordenar). La forma $wl guide <mapId> <x> <y> <z> <zTol> [label] es interna: la escriben las frases.",
 ["Use hearthstone"] = "Usar piedra de hogar",
 ["The bot really casts its Hearthstone (interruptible cast). In party scope this is the whole squad's 'everyone hearth' button.\nSilent if the stone is on cooldown or missing - the spoken 'go home' order (Talk & Command) answers honestly instead. Not usable in battlegrounds."] =
  "El bot usa de verdad su piedra de hogar (se puede interrumpir). Con el selector en grupo, es el botón de 'todos a casa'.\nSi la piedra no está lista o falta, no dice nada; la orden hablada 'go home' (Hablar y ordenar) sí te responde. No funciona en campos de batalla.",

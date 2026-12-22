@@ -52,6 +52,7 @@ local function createToggleButton()
     b:SetScript("OnClick", function() WLGM.Toggle() end)
 
     b:SetScript("OnEnter", function(self)
+        local GameTooltip = WLGM.Tip()
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
         GameTooltip:SetText("WoW Legends GM", 1, 0.79, 0.30)
         GameTooltip:AddLine(T("Click to toggle the GM panel."), 1, 1, 1)
@@ -59,7 +60,7 @@ local function createToggleButton()
         GameTooltip:AddLine(T("/wlgm reset to recenter everything."), 0.5, 0.5, 0.5)
         WLGM.ShowTip()
     end)
-    b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    b:SetScript("OnLeave", function() WLGM.Tip():Hide() end)
 
     b:Show()
     return b

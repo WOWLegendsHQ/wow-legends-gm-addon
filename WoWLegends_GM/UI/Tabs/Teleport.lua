@@ -43,13 +43,14 @@ local function destinationsBuilder(parent)
         r:SetScript("OnClick", function(self) if self._name then WLGM.RunCommand(".teleport " .. self._name) end end)
         r:SetScript("OnEnter", function(self)
             if not self._name then return end
+            local GameTooltip = WLGM.Tip()
             GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
             GameTooltip:SetText(self._name, 1, 0.82, 0.30)
             GameTooltip:AddLine(".teleport " .. self._name, 0.27, 0.84, 1)
             GameTooltip:AddLine(T("Click to teleport there."), 0.6, 0.6, 0.6)
             WLGM.ShowTip()
         end)
-        r:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        r:SetScript("OnLeave", function() WLGM.Tip():Hide() end)
         rows[i] = r
     end
 
