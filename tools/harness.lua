@@ -50,6 +50,8 @@ function methods.CreateFontString(_, _, _, font)
 end
 function methods.SetFontObject(self, o) self._font = o and o._name; return self end
 function methods.GetFont() return "Fonts\\FRIZQT__.TTF", 10, "" end
+function methods.SetTextColor(self, r, g, b, a) self._color = { r, g, b, a }; return self end
+function methods.GetTextColor(self) local c = self._color or { 1, 1, 1, 1 }; return c[1], c[2], c[3], c[4] end
 function methods.NumLines() return 2 end
 function methods.CreateTexture() return newFrame() end
 function methods.GetFontString(self) self._fs = self._fs or newFrame(); return self._fs end
@@ -79,7 +81,7 @@ for _, name in ipairs({
     "SetFontString", "SetFrameLevel", "SetFrameStrata", "SetHeight", "SetHighlightTexture",
     "SetJustifyH", "SetJustifyV", "SetMask", "SetMaxLetters", "SetMovable", "SetNormalTexture",
     "SetOwner", "SetParent", "SetPoint", "SetScale", "SetScrollChild", "SetSize",
-    "SetButtonState", "SetTexCoord", "SetTextColor", "SetTextInsets", "SetTexture",
+    "SetButtonState", "SetTexCoord", "SetTextInsets", "SetTexture",
     "SetToplevel", "SetValue", "SetVertexColor", "SetVerticalScroll", "SetMinMaxValues",
     "SetWidth", "StartMoving", "StopMovingOrSizing", "AddLine", "AddMessage",
 }) do
@@ -98,9 +100,9 @@ StaticPopup_Show = function() return nil end
 SlashCmdList = {}
 YES, NO = "Yes", "No"
 
-for _, n in ipairs({ "GameFontNormal", "GameFontNormalSmall", "GameFontNormalLarge",
+for i, n in ipairs({ "GameFontNormal", "GameFontNormalSmall", "GameFontNormalLarge",
     "GameFontHighlight", "GameFontHighlightSmall", "GameFontDisable", "GameFontDisableSmall" }) do
-    _G[n] = newFrame(); _G[n]._name = n
+    _G[n] = newFrame(); _G[n]._name = n; _G[n]._color = { i / 10, 0.5, 0, 1 }
 end
 CreateFont = function(name) local f = newFrame(); f._name = name; _G[name] = f; return f end
 GameTooltipTextLeft1, GameTooltipTextLeft2 = newFrame(), newFrame()
@@ -288,6 +290,13 @@ do
         local needs = GetLocale() ~= "ruRU" and tostring(f._text):find("[\208\209]") ~= nil
         if twin ~= (swap or needs) then
             table.insert(ERRORS, "font " .. tostring(f._font) .. " for: " .. tostring(f._text))
+        end
+        if twin then   -- the copy keeps the colour of the client's font object
+            local own = { _G[f._font]:GetTextColor() }
+            local base = { _G[f._font:gsub("^WLGM_", "")]:GetTextColor() }
+            for i = 1, 4 do
+                if own[i] ~= base[i] then table.insert(ERRORS, "colour of " .. f._font); break end
+            end
         end
     end
 end

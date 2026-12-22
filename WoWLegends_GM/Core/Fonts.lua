@@ -21,6 +21,7 @@ local function twin(name)
     f:CopyFontObject(base)
     local _, size, flags = base:GetFont()
     f:SetFont(CHAT_FONT, (size or 10) + 1, flags)   -- this font looks smaller
+    f:SetTextColor(base:GetTextColor())   -- CopyFontObject leaves the colour out
     made[name] = own
     return own
 end
